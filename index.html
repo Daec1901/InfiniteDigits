@@ -11,7 +11,7 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--top:#2a0f1c;--bot:#3a1a14;--ink:#ffe4ec;--accent:#fb7185;--card:#3a1f2a;--back:#be185d;--face:#4a2433;--line:#5a2a3a;--cv:#2f1520;color-scheme:dark}}
 :root[data-theme="dark"]{--top:#2a0f1c;--bot:#3a1a14;--ink:#ffe4ec;--accent:#fb7185;--card:#3a1f2a;--back:#be185d;--face:#4a2433;--line:#5a2a3a;--cv:#2f1520;color-scheme:dark}
 *{box-sizing:border-box}
-html,body{height:100%;margin:0}
+html,body{height:100%;margin:0;overscroll-behavior:none}
 body{background:linear-gradient(160deg,var(--top),var(--bot));background-attachment:fixed;color:var(--ink);font:18px/1.4 Georgia,"Times New Roman",serif;overflow-x:hidden;-webkit-user-select:none;user-select:none}
 .p{position:fixed;top:-50px;pointer-events:none;z-index:0;opacity:.6;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(112vh) rotate(360deg)}}
@@ -112,14 +112,19 @@ button.g{font:inherit;font-weight:700;border:2px solid var(--line);border-radius
   // ---- navegación
   var views=['home','v-pz','v-mm','v-sn','v-nj'];
   function show(id){views.forEach(function(v){$(v).hidden=v!==id});window.scrollTo(0,0);if(id!=='v-sn')snStop();if(id!=='v-nj')njStop()}
-  document.querySelectorAll('[data-g]').forEach(function(b){b.onclick=function(){
-    var g=b.dataset.g;show('v-'+g);
+  var inApp=false;
+  function route(){
+    var g=(location.hash||'').replace('#','');
+    if(['pz','mm','sn','nj'].indexOf(g)<0){show('home');return}
+    show('v-'+g);
     if(g==='pz'&&!pzInit)pzStart();
     if(g==='mm'&&!mmInit)mmStart();
     if(g==='sn')snReset();
     if(g==='nj')njReset();
-  }});
-  document.querySelectorAll('[data-back]').forEach(function(b){b.onclick=function(){show('home')}});
+  }
+  window.addEventListener('hashchange',route);
+  document.querySelectorAll('[data-g]').forEach(function(b){b.onclick=function(){inApp=true;location.hash=b.dataset.g}});
+  document.querySelectorAll('[data-back]').forEach(function(b){b.onclick=function(){if(inApp){inApp=false;history.back()}else{location.hash=''}}});
 
   // ---- pétalos de fondo
   var pet=['🌸','🌷','🌺','💮','🌼','💗'];
@@ -407,6 +412,7 @@ button.g{font:inherit;font-weight:700;border:2px solid var(--line);border-radius
 
   $('snr').onclick=snStart;
   snReset();
+  route();
 })();
 </script>
 </body>
