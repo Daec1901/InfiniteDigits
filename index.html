@@ -169,6 +169,26 @@ button.g{font:inherit;font-weight:700;border:2px solid var(--line);border-radius
     if(Math.random()>.12)tone(ch[ARP[k]]*(Math.random()<.25?2:1),t,1.8,'triangle',.06);
     mStep++;
   }
+  function sfx(n){
+    if(!AC||!mOn)return;
+    var t=AC.currentTime;
+    if(n==='mv'){tone(300+Math.random()*60,t,.1,'triangle',.14);tone(600,t,.05,'sine',.05)}
+    else if(n==='ok'){tone(1320,t,.5,'sine',.16);tone(1760,t+.07,.6,'sine',.12)}
+    else if(n==='win'){
+      [523,659,784,1047].forEach(function(f,i){tone(f,t+i*.12,1.2,'sine',.18)});
+      [523,659,784,1047].forEach(function(f){tone(f,t+.62,2.2,'triangle',.12)});
+      tone(1568,t+.8,1.2,'sine',.08);tone(2093,t+.95,1.4,'sine',.07);
+    }
+  }
+  function pzCelebrate(){
+    var c=['🌸','🌷','🌹','🌻','💐','🌺','💖','✨'];
+    for(var i=0;i<40;i++)(function(i){setTimeout(function(){
+      var d=document.createElement('div');d.className='p';d.style.opacity='1';d.style.zIndex='30';
+      d.textContent=c[Math.floor(Math.random()*c.length)];
+      d.style.left=rnd(0,window.innerWidth)+'px';d.style.fontSize=rnd(24,44)+'px';d.style.animationDuration=rnd(3,5)+'s';
+      document.body.appendChild(d);setTimeout(function(){d.remove()},5500);
+    },i*50)})(i);
+  }
   document.addEventListener('pointerdown',function f(){initMusic();document.removeEventListener('pointerdown',f)});
   $('mus').addEventListener('pointerdown',function(e){e.stopPropagation()});
   $('mus').onclick=function(){
@@ -272,9 +292,9 @@ button.g{font:inherit;font-weight:700;border:2px solid var(--line);border-radius
     if(pzDone)return;
     var e=arr.indexOf(N*N-1),r=Math.floor(i/N),c=i%N,er=Math.floor(e/N),ec=e%N;
     if(Math.abs(r-er)+Math.abs(c-ec)!==1)return;
-    arr[e]=arr[i];arr[i]=N*N-1;pzMoves++;$('pzn').textContent=pzMoves;
+    arr[e]=arr[i];arr[i]=N*N-1;pzMoves++;$('pzn').textContent=pzMoves;sfx(arr[e]===e?'ok':'mv');
     try{navigator.vibrate&&navigator.vibrate(15)}catch(x){}
-    if(arr.every(function(v,k){return v===k})){pzDone=true;$('pzm').textContent='¡Lo lograste! 💖 en '+pzMoves+' movimientos'}
+    if(arr.every(function(v,k){return v===k})){pzDone=true;$('pzm').textContent='¡Lo lograste! 💖 en '+pzMoves+' movimientos';setTimeout(function(){sfx('win')},300);pzCelebrate();try{navigator.vibrate&&navigator.vibrate([80,60,80,60,200])}catch(x){}}
     pzDraw();
   }
   $('pzr').onclick=pzReset;
