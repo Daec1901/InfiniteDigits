@@ -24,8 +24,10 @@ h1{margin:6px 0 4px;font-size:28px}
 .tile .e{font-size:42px;display:block}
 .tile b{display:block;margin-top:6px}
 .tile small{display:block;font-size:12px;opacity:.7}
-.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.top h2{margin:0;font-size:22px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.top button{white-space:nowrap;flex:none}
+.top span{display:none}
+.top h2{margin:0;font-size:20px;flex:1;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 button.t{font:inherit;font-weight:700;border:0;border-radius:999px;padding:10px 20px;cursor:pointer;background:var(--accent);color:#fff}
 button.g{font:inherit;font-weight:700;border:2px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;background:var(--card);color:var(--ink)}
 .row{display:flex;gap:10px;justify-content:center;margin:12px 0;flex-wrap:wrap}
@@ -131,12 +133,12 @@ button.g{font:inherit;font-weight:700;border:2px solid var(--line);border-radius
   <section id="v-pm" hidden>
     <div class="top"><button class="g" data-back>← Volver</button><h2>Pac-Flor 😋</h2><span style="width:80px"></span></div>
     <p class="sub">Puntos: <span id="pms">0</span> · Vidas: <span id="pml">❤️❤️❤️</span> · Nivel: <span id="pmn">1</span> · Mejor: <span id="pmb">0</span></p>
+    <div class="row" style="margin:4px 0 10px"><button class="t" id="pmr">Jugar</button></div>
     <canvas id="pmc" width="315" height="357"></canvas>
     <div class="dpad">
       <span></span><button data-pm="U">▲</button><span></span>
       <button data-pm="L">◀</button><button data-pm="D">▼</button><button data-pm="R">▶</button>
     </div>
-    <div class="row"><button class="t" id="pmr">Jugar</button></div>
     <small>Desliza el dedo o usa los botones. Come todas las flores 🌸 y huye de los bichos. Las flores grandes los asustan.</small>
   </section>
 
@@ -166,12 +168,12 @@ button.g{font:inherit;font-weight:700;border:2px solid var(--line);border-radius
   <section id="v-sn" hidden>
     <div class="top"><button class="g" data-back>← Volver</button><h2>Snake 🐍</h2><span style="width:80px"></span></div>
     <p class="sub">Flores: <span id="sns">0</span> · Mejor: <span id="snb">0</span></p>
+    <div class="row" style="margin:4px 0 10px"><button class="t" id="snr">Jugar</button></div>
     <canvas id="sn" width="320" height="320"></canvas>
     <div class="dpad">
       <span></span><button data-d="U">▲</button><span></span>
       <button data-d="L">◀</button><button data-d="D">▼</button><button data-d="R">▶</button>
     </div>
-    <div class="row"><button class="t" id="snr">Jugar</button></div>
     <small>Desliza el dedo, usa los botones o las flechas del teclado.</small>
   </section>
 </main>
@@ -297,9 +299,10 @@ button.g{font:inherit;font-weight:700;border:2px solid var(--line);border-radius
     else if(n==='lane')tone(500,t,.06,'triangle',.07);
     else if(n==='coin'){tone(1200,t,.25,'sine',.15);tone(1600,t+.06,.3,'sine',.12)}
     else if(n==='hit'){noise(t,.25,.3,800,120,'lowpass');sweep(160,60,t,.3,'sine',.3)}
-    else if(n==='chomp')tone(300+(sfxT.alt=!sfxT.alt)*120,t,.06,'triangle',.07);
-    else if(n==='power')sweep(250,900,t,.35,'square',.08);
-    else if(n==='eatg'){sweep(500,1400,t,.25,'sine',.16);tone(1400,t+.2,.2,'sine',.1)}
+    else if(n==='chomp'){var al=(sfxT.alt=!sfxT.alt);sweep(al?520:300,al?300:520,t,.1,'triangle',.18)}
+    else if(n==='power'){sweep(180,1100,t,.5,'square',.1);sweep(360,1500,t+.08,.45,'triangle',.08)}
+    else if(n==='pdie'){for(var di=0;di<12;di++)tone(1100-di*70,t+di*.09,.12,'triangle',.15);tone(120,t+1.1,.4,'sine',.2)}
+    else if(n==='eatg'){sweep(400,1600,t,.3,'sine',.2);tone(1800,t+.25,.25,'sine',.14)}
     else if(n==='mv'){tone(300+Math.random()*60,t,.1,'triangle',.14);tone(600,t,.05,'sine',.05)}
     else if(n==='flip')tone(700,t,.08,'triangle',.08);
     else if(n==='tick')tone(660,t,.18,'sine',.18);
@@ -1109,7 +1112,7 @@ button.g{font:inherit;font-weight:700;border:2px solid var(--line);border-radius
     }
   }
   function pmPlace(){
-    pm.pac={tx:7,ty:13,dx:0,dy:0,t:0};pm.next=null;pm.face=[1,0];pm.fr=0;pm.combo=0;
+    pm.pac={tx:7,ty:13,dx:0,dy:0,t:0};pm.dying=0;pm.dyT=0;pm.next=null;pm.face=[1,0];pm.fr=0;pm.combo=0;
     var st0=[[6,7],[8,7],[6,9],[8,9]],em=['🐝','🦋','🐞','🐛'];
     pm.gh=st0.map(function(s,i){return {i:i,tx:s[0],ty:s[1],dx:0,dy:0,t:0,mode:'n',out:false,wait:1+i*2.2,ch:em[i],rnd:[.1,.25,.4,.3][i]}});
     pm.ready=1.6;
@@ -1208,12 +1211,20 @@ button.g{font:inherit;font-weight:700;border:2px solid var(--line);border-radius
   function pmHit(){
     pm.lives--;pmInfo();
     try{navigator.vibrate&&navigator.vibrate(pm.lives>0?120:[100,60,200])}catch(e){}
-    if(pm.lives<=0){sfx('over');pmEnd('¡Te atraparon! '+pm.score+' 🌸');return false}
-    sfx('hit');pmPlace();return true;
+    pm.dying=1.5;pm.dyT=0;pm.next=null;sfx('pdie');
+    return true;
   }
   function pmLoop(now){
     if(!pm.on)return;
     var dt=Math.min((now-pm.last)/1000,.04);pm.last=now;pm.time+=dt;
+    if(pm.dying>0){
+      pm.dying-=dt;pm.dyT+=dt;pmDraw();
+      if(pm.dying<=0){
+        if(pm.lives<=0){sfx('over');pmEnd('¡Te atraparon! '+pm.score+' 🌸');return}
+        pmPlace();
+      }
+      pm.raf=requestAnimationFrame(pmLoop);return;
+    }
     if(pm.freeze){pmDraw();pm.raf=requestAnimationFrame(pmLoop);return}
     if(pm.ready>0){pm.ready-=dt;pmDraw('¡Listos!');pm.raf=requestAnimationFrame(pmLoop);return}
     var ps=Math.min(5,3.8+.15*(pm.lvl-1)),gs=Math.min(4.4,3.1+.15*(pm.lvl-1));
@@ -1258,12 +1269,13 @@ button.g{font:inherit;font-weight:700;border:2px solid var(--line);border-radius
     }
     function wp(e){var q=e.tx+e.dx*e.t;return [((q%PW)+PW)%PW*PS+PS/2,(e.ty+e.dy*e.t)*PS+PS/2]}
     if(pm.pac){
-      var c=wp(pm.pac),ang=Math.atan2(pm.face[1],pm.face[0]),mo=(pm.pac.dx||pm.pac.dy)?.08+.3*Math.abs(Math.sin(pm.time*14)):.15;
-      pcx.fillStyle='#facc15';pcx.beginPath();pcx.moveTo(c[0],c[1]);
+      var c=wp(pm.pac),dyg=pm.dying>0,ang=dyg?-Math.PI/2:Math.atan2(pm.face[1],pm.face[0]),mo=dyg?Math.min(3.2,pm.dyT*3.2):((pm.pac.dx||pm.pac.dy)?.08+.3*Math.abs(Math.sin(pm.time*14)):.15);
+      if(mo<3.1){pcx.fillStyle='#facc15';pcx.beginPath();pcx.moveTo(c[0],c[1]);
       pcx.arc(c[0],c[1],PS*.46,ang+mo,ang+6.283-mo);pcx.closePath();pcx.fill();
-      pcx.fillStyle='#2b0f1c';pcx.beginPath();pcx.arc(c[0]+Math.cos(ang-1.1)*5,c[1]+Math.sin(ang-1.1)*5,1.8,0,6.3);pcx.fill();
+      pcx.fillStyle='#2b0f1c';pcx.beginPath();pcx.arc(c[0]+Math.cos(ang-1.1)*5,c[1]+Math.sin(ang-1.1)*5,1.8,0,6.3);pcx.fill();}
     }
     pm.gh.forEach(function(g){
+      if(pm.dying>0)return;
       var q=wp(g),ch=g.ch;
       if(g.mode==='e')ch='👀';
       else if(g.mode==='f')ch=(pm.fr<1.5&&Math.floor(pm.time*6)%2)?g.ch:'😱';
