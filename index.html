@@ -62,6 +62,14 @@ button.g{font:inherit;font-weight:700;border:2px solid var(--line);border-radius
 .mc[data-n="1"]{color:#3b82f6}.mc[data-n="2"]{color:#22c55e}.mc[data-n="3"]{color:#ef4444}.mc[data-n="4"]{color:#a855f7}.mc[data-n="5"]{color:#f59e0b}.mc[data-n="6"]{color:#14b8a6}.mc[data-n="7"]{color:#ec4899}.mc[data-n="8"]{color:#64748b}
 #pmc{display:block;margin:0 auto;border-radius:14px;border:3px solid var(--line);touch-action:none;width:min(92vw,340px,calc((100dvh - 330px) * 315 / 357));height:auto;background:#2b0f1c}
 #flc{display:block;margin:0 auto;border-radius:14px;border:3px solid var(--line);touch-action:none;width:min(92vw,340px,calc((100dvh - 300px) * 320 / 480));height:auto;background:#ffd9e3}
+#gtname,#gtcode{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit;font-size:18px;text-align:center;-webkit-user-select:text;user-select:text;min-width:0}
+#gtname{width:min(80vw,260px)}
+#gtcode{width:140px;text-transform:uppercase;letter-spacing:3px}
+#gtb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(88vw,330px);margin:12px auto}
+.gc{aspect-ratio:1;border:0;border-radius:16px;background:var(--card);color:var(--ink);font-size:clamp(40px,14vw,58px);line-height:1;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.15);transition:transform .1s}
+.gc:active{transform:scale(.95)}
+.gc.win{box-shadow:0 0 0 4px var(--accent),0 4px 10px rgba(0,0,0,.15)}
+.gc:disabled{cursor:default}
 .dpad{display:grid;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(2,58px);gap:6px;justify-content:center;margin:12px 0}
 .dpad button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;font-size:22px;cursor:pointer}
 .tile.lock{background:#1f1218;color:#ffe4ec;border-color:#3a2430}
@@ -120,6 +128,7 @@ button.g{font:inherit;font-weight:700;border:2px solid var(--line);border-radius
       <button class="tile" data-g="ms"><span class="e">💣</span><b>Buscaminas</b><small>Con flores de bandera</small></button>
       <button class="tile" data-g="pm"><span class="e">😋</span><b>Pac-Flor</b><small>Come flores, huye de los bichos</small></button>
       <button class="tile" data-g="fl"><span class="e">🦋</span><b>Mariposa</b><small>Vuela entre las flores</small></button>
+      <button class="tile" data-g="gt"><span class="e">⭕</span><b>Gato en línea</b><small>Juega a distancia</small></button>
     </div>
   </section>
 
@@ -148,6 +157,31 @@ button.g{font:inherit;font-weight:700;border:2px solid var(--line);border-radius
       <input type="file" id="mmgal" accept="image/*" hidden>
     </div>
     <div id="mm" hidden></div>
+  </section>
+
+  <section id="v-gt" hidden>
+    <div class="top"><button class="g" data-back>← Volver</button><h2>Gato en línea ⭕</h2><span style="width:80px"></span></div>
+    <div id="gtsetup" hidden>
+      <p style="font-size:48px;margin:6px">🔧</p>
+      <p>Falta conectar Supabase.</p>
+      <small>Abre el archivo <b>config.js</b> y pega la dirección y la clave de tu proyecto. Los pasos están en el README.</small>
+    </div>
+    <div id="gtlobby" hidden>
+      <div style="font-size:52px">🌸</div>
+      <p style="margin:6px 0">Tu nombre</p>
+      <input id="gtname" maxlength="14" placeholder="Ej. Ana" autocomplete="off">
+      <div class="row"><button class="t" id="gtnew">Crear sala</button></div>
+      <p style="margin:10px 0 4px">o únete con un código</p>
+      <div class="row" style="margin:0"><input id="gtcode" maxlength="6" placeholder="CÓDIGO" autocomplete="off"><button class="g" id="gtjoin">Unirme</button></div>
+      <div class="msg" id="gtmsg"></div>
+    </div>
+    <div id="gtplay" hidden>
+      <p class="sub" style="margin-bottom:4px">Sala <b id="gtcodeshow" style="letter-spacing:3px;font-size:22px"></b> <button class="g" id="gtshare" style="padding:4px 12px;margin-left:6px">Compartir</button></p>
+      <p class="sub" id="gtscore" style="margin-bottom:4px"></p>
+      <div class="msg" id="gtstatus"></div>
+      <div id="gtb"></div>
+      <div class="row"><button class="t" id="gtre" hidden>Revancha</button></div>
+    </div>
   </section>
 
   <section id="v-fl" hidden>
@@ -265,6 +299,8 @@ button.g{font:inherit;font-weight:700;border:2px solid var(--line);border-radius
   <div id="lkm" style="min-height:26px;margin:8px 0;color:#fb7185;font-weight:700;font-size:15px"></div>
   <div class="row"><button class="g" id="lkc">Cancelar</button><button class="t" id="lko">Abrir</button></div>
 </div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
@@ -273,8 +309,8 @@ button.g{font:inherit;font-weight:700;border:2px solid var(--line);border-radius
   var E=['🌸','🌷','🌹','🌻','🌼','💐','🌺','🪷'];
 
   // ---- navegación
-  var views=['home','v-pz','v-mm','v-sn','v-nj','v-sp','v-ms','v-pm','v-fl'];
-  function show(id){views.forEach(function(v){$(v).hidden=v!==id});window.scrollTo(0,0);if(id!=='v-sn')snStop();if(id!=='v-nj')njStop();if(id!=='v-sp'&&spOn){spOn=false;$('spf').srcdoc='<body></body>'}if(id!=='v-mm'&&mmInit)mmLeave();if(id!=='v-pz'&&pzInit)pzLeave();if(id!=='v-ms')msStop();if(id!=='v-pm')pmStop();if(id!=='v-fl')flStop();setSong(id)}
+  var views=['home','v-pz','v-mm','v-sn','v-nj','v-sp','v-ms','v-pm','v-fl','v-gt'];
+  function show(id){views.forEach(function(v){$(v).hidden=v!==id});window.scrollTo(0,0);if(id!=='v-sn')snStop();if(id!=='v-nj')njStop();if(id!=='v-sp'&&spOn){spOn=false;$('spf').srcdoc='<body></body>'}if(id!=='v-mm'&&mmInit)mmLeave();if(id!=='v-pz'&&pzInit)pzLeave();if(id!=='v-ms')msStop();if(id!=='v-pm')pmStop();if(id!=='v-fl')flStop();if(id!=='v-gt')gtLeave();setSong(id)}
   var SP_HTML="<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n<meta charset=\"utf-8\">\n<title>Para ti 💌<\/title>\n<meta name=\"claude:search\" content=\"Memorama romántico en dos rondas. Primero parejas de flores, luego una ronda más difícil con corazones y detalles. Al ganar la primera explotan flores y aparece un mensaje de felicitación; al ganar la segunda cae una carta que dice Para ti con la pregunta ¿Quieres ser mi novia?\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<style>\n:root{--top:#ffe4ec;--bot:#fff3d9;--ink:#5a1a33;--accent:#e11d48;--card:#fffaf5;--back:#fb7185;--face:#fff;\nbox-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}\n@media (prefers-color-scheme:dark){:root:not([data-theme=\"light\"]){--top:#2a0f1c;--bot:#3a1a14;--ink:#ffe4ec;--accent:#fb7185;--card:#3a1f2a;--back:#be185d;--face:#4a2433;color-scheme:dark}}\n:root[data-theme=\"dark\"]{--top:#2a0f1c;--bot:#3a1a14;--ink:#ffe4ec;--accent:#fb7185;--card:#3a1f2a;--back:#be185d;--face:#4a2433;color-scheme:dark}\n*{box-sizing:border-box}\nhtml,body{height:100%;margin:0;overflow:hidden}\nbody{background:linear-gradient(160deg,var(--top),var(--bot));color:var(--ink);font:18px/1.4 Georgia,\"Times New Roman\",serif;-webkit-user-select:none;user-select:none}\n#game{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px}\nh1{margin:0;font-size:25px;text-align:center}\n#info{font-size:15px;opacity:.8;text-align:center}\n#board{--rows:4;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(92vw,380px,calc((100dvh - 170px) * 4 / var(--rows)))}\n.c{aspect-ratio:1;perspective:600px;cursor:pointer;border:0;background:none;padding:0}\n.in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}\n.c.open .in,.c.ok .in{transform:rotateY(180deg)}\n.fc{position:absolute;inset:0;border-radius:14px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 4px 10px rgba(0,0,0,.18)}\n.bk{background:var(--back);font-size:24px;color:#fff}\n.fr{background:var(--face);transform:rotateY(180deg);font-size:clamp(26px,9vw,44px)}\n.c.ok .fr{box-shadow:0 0 0 3px var(--accent),0 4px 10px rgba(0,0,0,.18)}\n.b{position:fixed;left:50%;top:50%;font-size:40px;pointer-events:none;z-index:6;animation:boom 1s cubic-bezier(.15,.85,.3,1) forwards}\n@keyframes boom{from{transform:translate(-50%,-50%) scale(0)}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(var(--s)) rotate(var(--r))}}\n.p{position:fixed;top:-50px;pointer-events:none;z-index:0;opacity:.75;animation:fall linear forwards}\n.conf{position:fixed;top:-50px;pointer-events:none;z-index:30;animation:fall linear forwards}\n@keyframes fall{to{transform:translateY(112vh) rotate(360deg)}}\n#letter{position:fixed;left:50%;top:50%;width:min(80vw,300px);margin:0;z-index:15;display:none;cursor:pointer;transform:translate(-50%,-50%)}\n#letter.drop{display:block;animation:drop 1.4s cubic-bezier(.3,1.3,.5,1) forwards}\n@keyframes drop{from{transform:translate(-50%,-190%) rotate(-25deg)}to{transform:translate(-50%,-50%) rotate(-3deg)}}\n.env{background:linear-gradient(135deg,#fde68a,#fcd5a0);border-radius:12px;padding:44px 20px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.35);color:#5a1a33;position:relative}\n.env:before{content:\"\";position:absolute;left:0;right:0;top:0;height:50%;background:rgba(0,0,0,.06);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:12px 12px 0 0}\n.env h2{margin:0;font-size:30px;position:relative}\n.env .s{font-size:44px;position:relative;display:block;margin-top:8px}\n.env small{display:block;margin-top:10px;font-size:13px;opacity:.7;position:relative}\n.ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.35);z-index:20}\n.ov.show{display:flex}\n.box{background:var(--card);border-radius:20px;padding:26px 22px;text-align:center;max-width:400px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.4);animation:pop .5s;max-height:92vh;overflow:auto}\n@keyframes pop{from{transform:scale(.6);opacity:0}}\n.box p{margin:0 0 14px;font-size:17px}\n.box h2{margin:8px 0 18px;font-size:27px}\n.big{font-size:56px}\n.btns{display:flex;gap:14px;justify-content:center;align-items:center;min-height:64px}\nbutton.t{font:inherit;font-weight:700;border:0;border-radius:999px;padding:12px 28px;cursor:pointer}\n#yes,#go{background:var(--accent);color:#fff;font-size:20px}\n#no{background:#d6d3d1;color:#44403c}\n#play{background:var(--accent);color:#fff;font-size:22px;padding:14px 36px}\n#cd{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.25);z-index:25;font-size:min(26vw,140px);font-weight:700;color:#fff;text-shadow:0 6px 24px rgba(0,0,0,.45)}\n#cd.show{display:flex}\n#mute{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:10px;z-index:40;width:42px;height:42px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}\n@keyframes cdpop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}\n<\/style>\n<\/head>\n<body>\n<div id=\"game\">\n  <h1 id=\"h1\">Memorama de flores 🌸<\/h1>\n  <div id=\"info\"><\/div>\n  <div id=\"board\"><\/div>\n<\/div>\n<div id=\"start\" class=\"ov show\"><div class=\"box\">\n  <div class=\"big\">🌸<\/div>\n  <h2>Hice esto para ti<\/h2>\n  <p>Encuentra todas las parejas. ¿Lista?<\/p>\n  <button class=\"t\" id=\"play\">▶ Jugar<\/button>\n<\/div><\/div>\n<div id=\"cd\"><\/div>\n<button id=\"mute\" aria-label=\"Sonido\">🔊<\/button>\n<div id=\"wow\" class=\"ov\"><div class=\"box\">\n  <div class=\"big\">😮<\/div>\n  <h2>¡Wow, eres muy buena en esto!<\/h2>\n  <p>Veamos cómo te va en el siguiente…<\/p>\n  <button class=\"t\" id=\"go\">¡Vamos! 💪<\/button>\n<\/div><\/div>\n<div id=\"letter\"><div class=\"env\"><h2>Para ti<\/h2><span class=\"s\">💌<\/span><small>Toca para abrir<\/small><\/div><\/div>\n<div id=\"q\" class=\"ov\"><div class=\"box\">\n  <p id=\"txt\">Desde que llegaste, todo se ve más bonito, como este jardín. Hice este memorama para decirte algo que no me salía con palabras normales.<\/p>\n  <h2 id=\"ask\">¿Quieres ser mi novia? 💖<\/h2>\n  <div class=\"btns\" id=\"btns\"><button class=\"t\" id=\"yes\">Sí 💖<\/button><button class=\"t\" id=\"no\">No<\/button><\/div>\n<\/div><\/div>\n<script>\n(function(){\n  var $=function(i){return document.getElementById(i)};\n  var E=['🌸','🌷','🌹','🌻','🌼','💐','🌺','🪷'];\n  var E2=['💖','💌','🦋','✨','🍓','🌙','🐝','🍀','🧸','🌈'];\n  var W=function(){return window.innerWidth},H=function(){return window.innerHeight};\n  function rnd(a,b){return a+Math.random()*(b-a)}\n  var INFO='Encuentra todas las parejas · Intentos: <span id=\"n\">0<\/span>';\n\n  // ===== Audio (todo sintetizado, sin archivos) =====\n  var AC=null,master=null,mus=null,muted=false,mStep=0;\n  var CH=[[261.63,329.63,392,493.88],[220,261.63,329.63,392],[174.61,220,261.63,329.63],[196,246.94,293.66,392]];\n  var ARP=[0,1,2,3,2,1,2,1];\n  function tone(f,t,d,type,v,dest){\n    var o=AC.createOscillator(),g=AC.createGain();\n    o.type=type;o.frequency.value=f;\n    g.gain.setValueAtTime(0.0001,t);\n    g.gain.exponentialRampToValueAtTime(v,t+0.02);\n    g.gain.exponentialRampToValueAtTime(0.0001,t+d);\n    o.connect(g);g.connect(dest||master);o.start(t);o.stop(t+d+0.05);\n  }\n  function initAudio(){\n    if(AC)return;\n    try{\n      AC=new (window.AudioContext||window.webkitAudioContext)();\n      if(AC.state==='suspended')AC.resume();\n      master=AC.createGain();master.gain.value=muted?0:0.9;\n      var lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;\n      var dl=AC.createDelay(1);dl.delayTime.value=0.4;\n      var fb=AC.createGain();fb.gain.value=0.35;\n      var wet=AC.createGain();wet.gain.value=0.45;\n      dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(AC.destination);\n      master.connect(lp);lp.connect(AC.destination);lp.connect(dl);\n      mus=AC.createGain();mus.gain.value=0.6;mus.connect(master);\n      setInterval(musicTick,700);\n    }catch(e){AC=null}\n  }\n  function musicTick(){\n    if(!AC||muted||document.hidden)return;\n    var t=AC.currentTime,ch=CH[Math.floor(mStep/8)%CH.length],k=mStep%8;\n    if(k===0)tone(ch[0]/2,t,5,'sine',0.09,mus);\n    if(Math.random()>0.12){\n      var f=ch[ARP[k]]*(Math.random()<0.25?2:1);\n      tone(f,t,1.8,'triangle',0.06,mus);\n    }\n    mStep++;\n  }\n  function sfx(n){\n    if(!AC||muted)return;\n    var t=AC.currentTime;\n    if(n==='flip')tone(700,t,0.08,'triangle',0.08);\n    else if(n==='tick')tone(660,t,0.18,'sine',0.18);\n    else if(n==='go'){tone(880,t,0.5,'sine',0.2);tone(1320,t,0.5,'sine',0.12)}\n    else if(n==='match'){tone(1320,t,0.9,'sine',0.22);tone(1760,t+0.09,1.1,'sine',0.18);tone(2637,t+0.09,0.6,'sine',0.06)}\n    else if(n==='miss')tone(196,t,0.25,'sine',0.14);\n    else if(n==='win')[523,659,784,1047,1319].forEach(function(f,i){tone(f,t+i*0.12,1.2,'sine',0.16)});\n  }\n  document.addEventListener('visibilitychange',function(){\n    if(!AC)return;\n    if(document.hidden)AC.suspend();else AC.resume();\n  });\n  $('mute').onclick=function(){\n    muted=!muted;\n    $('mute').textContent=muted?'🔇':'🔊';\n    if(master)master.gain.value=muted?0:0.9;\n  };\n\n  function countdown(done){\n    var el=$('cd'),seq=['3','2','1','¡Vamos!'],i=0;\n    el.classList.add('show');\n    (function step(){\n      el.textContent=seq[i];sfx(i<3?'tick':'go');\n      el.style.animation='none';void el.offsetWidth;el.style.animation='cdpop .8s ease-out';\n      i++;\n      if(i<seq.length)setTimeout(step,900);\n      else setTimeout(function(){el.classList.remove('show');done()},800);\n    })();\n  }\n\n  function play(set,rows,previewMs,onWin){\n    var board=$('board'),info=$('info');\n    board.textContent='';board.style.setProperty('--rows',rows);\n    var deck=set.concat(set).sort(function(){return Math.random()-.5});\n    var first=null,lock=true,tries=0,pairs=0;\n    deck.forEach(function(ch){\n      var b=document.createElement('button');b.className='c';b.setAttribute('aria-label','carta');\n      b.innerHTML='<div class=\"in\"><div class=\"fc bk\">💗<\/div><div class=\"fc fr\"><\/div><\/div>';\n      b.querySelector('.fr').textContent=ch;b.dataset.f=ch;\n      b.onclick=function(){\n        if(lock||b.classList.contains('open')||b.classList.contains('ok'))return;\n        b.classList.add('open');sfx('flip');\n        if(!first){first=b;return}\n        tries++;$('n').textContent=tries;\n        var a=first;first=null;\n        if(a.dataset.f===b.dataset.f){\n          a.classList.replace('open','ok');b.classList.replace('open','ok');\n          try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}\n          setTimeout(function(){sfx('match')},350);\n          if(++pairs===set.length){lock=true;setTimeout(onWin,900)}\n        }else{\n          lock=true;setTimeout(function(){sfx('miss')},450);\n          setTimeout(function(){a.classList.remove('open');b.classList.remove('open');lock=false},800);\n        }\n      };\n      board.appendChild(b);\n    });\n    info.innerHTML=INFO;\n    var cards=board.querySelectorAll('.c');\n    return function(){\n      countdown(function(){\n        info.textContent='¡Memoriza dónde está cada una! 👀';\n        cards.forEach(function(c){c.classList.add('open')});\n        setTimeout(function(){\n          cards.forEach(function(c){c.classList.remove('open')});\n          info.innerHTML=INFO;\n          setTimeout(function(){lock=false},500);\n        },previewMs);\n      });\n    };\n  }\n\n  function boom(){\n    sfx('win');\n    var R=Math.max(W(),H());\n    for(var i=0;i<130;i++){\n      var d=document.createElement('div');d.className='b';\n      d.textContent=E[Math.floor(Math.random()*E.length)];\n      d.style.setProperty('--dx',rnd(-W()/2,W()/2)*0.96+'px');\n      d.style.setProperty('--dy',rnd(-H()/2,H()/2)*0.96+'px');\n      d.style.setProperty('--s',rnd(.6,2));\n      d.style.setProperty('--r',rnd(-40,40)+'deg');\n      d.style.animationDelay=rnd(0,.5)+'s';\n      document.body.appendChild(d);\n    }\n    try{navigator.vibrate&&navigator.vibrate([80,60,80])}catch(e){}\n  }\n  function clearBoom(){document.querySelectorAll('.b').forEach(function(x){x.remove()})}\n\n  // Ronda 1 → explosión → mensaje → Ronda 2 → explosión → carta\n  var begin1=play(E,4,4000,function(){\n    boom();\n    setTimeout(function(){$('wow').classList.add('show')},2200);\n  });\n  $('play').onclick=function(){initAudio();$('start').classList.remove('show');begin1()};\n  $('go').onclick=function(){\n    $('wow').classList.remove('show');\n    clearBoom();\n    $('h1').textContent='Ronda 2 💗';\n    play(E2,5,5500,function(){\n      boom();\n      setTimeout(function(){$('letter').classList.add('drop');sfx('win')},1500);\n    })();\n  };\n\n  // pétalos de fondo\n  var petals=['🌸','🌷','🌺','💮','🌼','💗'];\n  setInterval(function(){\n    if(document.hidden)return;\n    var p=document.createElement('div');p.className='p';\n    p.textContent=petals[Math.floor(Math.random()*petals.length)];\n    p.style.left=rnd(0,W())+'px';\n    p.style.fontSize=rnd(18,34)+'px';\n    p.style.animationDuration=rnd(7,12)+'s';\n    document.body.appendChild(p);\n    setTimeout(function(){p.remove()},12500);\n  },600);\n\n  $('letter').onclick=function(){$('q').classList.add('show')};\n\n  var nos=0,no=$('no');\n  no.addEventListener('click',function(){\n    nos++;\n    if(nos===1){no.textContent='¿En serio? 🥺';return}\n    if(nos===2){no.textContent='Piénsalo…';return}\n    $('txt').textContent='';\n    $('ask').textContent='Está bien, gracias por ser sincera. Me importas igual 💛';\n    $('btns').style.display='none';\n  });\n\n  $('yes').onclick=function(){\n    sfx('win');\n    $('txt').textContent='';\n    $('ask').textContent='¡Sabía que dirías que sí! Te quiero mucho 💕';\n    $('btns').style.display='none';\n    var c=['🌸','🌹','💖','🌷','🌻','💐','✨','💕'];\n    for(var i=0;i<70;i++){\n      (function(i){setTimeout(function(){\n        var d=document.createElement('div');d.className='conf';\n        d.textContent=c[Math.floor(Math.random()*c.length)];\n        d.style.left=rnd(0,W())+'px';d.style.fontSize=rnd(22,46)+'px';\n        d.style.animationDuration=rnd(3,6)+'s';\n        document.body.appendChild(d);setTimeout(function(){d.remove()},6500);\n      },i*60)})(i);\n    }\n  };\n})();\n<\/script>\n<\/body>\n<\/html>\n";
   // ===== Música de fondo (sintetizada) =====
   var AC=null,master=null,mOn=true,mStep=0;
@@ -344,7 +380,7 @@ button.g{font:inherit;font-weight:700;border:2px solid var(--line);border-radius
   };
   var song=SONGS.home;
   function setSong(id){
-    var key={home:'home','v-pz':'pz','v-mm':'mm','v-sn':'sn','v-nj':'nj','v-ms':'ms','v-pm':'pm','v-fl':'fl','v-sp':'home'}[id]||'home';
+    var key={home:'home','v-pz':'pz','v-mm':'mm','v-sn':'sn','v-nj':'nj','v-ms':'ms','v-pm':'pm','v-fl':'fl','v-gt':'mm','v-sp':'home'}[id]||'home';
     if(SONGS[key]&&song!==SONGS[key]){song=SONGS[key];mStep=0}
   }
   function mLoop(){mTick();setTimeout(mLoop,song.ms)}
@@ -452,7 +488,7 @@ button.g{font:inherit;font-weight:700;border:2px solid var(--line);border-radius
   var inApp=false;
   function route(){
     var g=(location.hash||'').replace('#','');
-    if(['pz','mm','sn','nj','sp','ms','pm','fl'].indexOf(g)<0||(g==='sp'&&!unlocked)){show('home');return}
+    if(['pz','mm','sn','nj','sp','ms','pm','fl','gt'].indexOf(g)<0||(g==='sp'&&!unlocked)){show('home');return}
     show('v-'+g);
     if(g==='sp'&&!spOn){spOn=true;$('spf').srcdoc=SP_HTML}
     if(g==='pz'&&!pzInit)pzStart();
@@ -462,6 +498,7 @@ button.g{font:inherit;font-weight:700;border:2px solid var(--line);border-radius
     if(g==='ms')msReset();
     if(g==='pm')pmReset();
     if(g==='fl')flReset();
+    if(g==='gt')gtReset();
   }
   window.addEventListener('hashchange',route);
   document.querySelectorAll('[data-g]').forEach(function(b){b.onclick=function(){inApp=true;location.hash=b.dataset.g}});
@@ -1261,6 +1298,158 @@ button.g{font:inherit;font-weight:700;border:2px solid var(--line);border-radius
     if(e.key===' '||e.key==='ArrowUp'||e.key==='w'){e.preventDefault();flFlap()}
   });
   $('flr').onclick=flStart;
+
+  // ================= GATO EN LÍNEA (Supabase) =================
+  var GT_LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  var GT_MARK={X:'🌸',O:'💖'};
+  var gt={sb:null,id:null,role:null,row:null,ch:null,poll:null,busy:false,cel:''};
+  function gtCfg(){
+    var c=window.GATO_CONFIG||{};
+    if(c.url&&c.key&&c.url.indexOf('supabase.co')>0&&c.url.indexOf('TU-')<0&&c.key.indexOf('TU-')<0)return c;
+    return null;
+  }
+  function gtClient(){
+    if(gt.sb)return gt.sb;
+    var c=gtCfg();
+    if(!c||!window.supabase)return null;
+    gt.sb=window.supabase.createClient(c.url,c.key);
+    return gt.sb;
+  }
+  function gtStep(s){['gtsetup','gtlobby','gtplay'].forEach(function(i){$(i).hidden=i!==s})}
+  function gtLeave(){
+    if(gt.poll){clearInterval(gt.poll);gt.poll=null}
+    if(gt.ch&&gt.sb){try{gt.sb.removeChannel(gt.ch)}catch(e){}}
+    gt.ch=null;gt.id=null;gt.row=null;gt.role=null;gt.cel='';gt.busy=false;
+  }
+  function gtReset(){
+    gtLeave();
+    if(!gtClient()){gtStep('gtsetup');return}
+    $('gtname').value=st('gato_name')||'';$('gtmsg').textContent='';
+    gtStep('gtlobby');
+  }
+  function gtName(){var n=$('gtname').value.trim().slice(0,14)||'Jugador';st('gato_name',n);return n}
+  function gtCode(){var a='ABCDEFGHJKMNPQRSTUVWXYZ23456789',s='';for(var i=0;i<4;i++)s+=a[Math.floor(Math.random()*a.length)];return s}
+  function gtWinner(b){
+    for(var i=0;i<GT_LINES.length;i++){var l=GT_LINES[i];if(b[l[0]]!=='-'&&b[l[0]]===b[l[1]]&&b[l[1]]===b[l[2]])return b[l[0]]}
+    return b.indexOf('-')<0?'D':null;
+  }
+  function gtLine(b){
+    for(var i=0;i<GT_LINES.length;i++){var l=GT_LINES[i];if(b[l[0]]!=='-'&&b[l[0]]===b[l[1]]&&b[l[1]]===b[l[2]])return l}
+    return [];
+  }
+  async function gtCreate(){
+    var sb=gtClient();if(!sb)return;
+    $('gtmsg').textContent='Creando sala…';
+    var name=gtName();
+    for(var t=0;t<6;t++){
+      var id=gtCode();
+      var r=await sb.from('games').insert({id:id,x_name:name}).select().single();
+      if(!r.error){st('gato_role_'+id,'X');gtEnter(id,'X',r.data);return}
+      if(r.error.code!=='23505'){$('gtmsg').textContent='No se pudo crear la sala: '+r.error.message;return}
+    }
+    $('gtmsg').textContent='Intenta otra vez.';
+  }
+  async function gtJoin(){
+    var sb=gtClient();if(!sb)return;
+    var id=$('gtcode').value.trim().toUpperCase();
+    if(id.length<3){$('gtmsg').textContent='Escribe el código de la sala';return}
+    $('gtmsg').textContent='Buscando sala…';
+    var r=await sb.from('games').select('*').eq('id',id).maybeSingle();
+    if(r.error){$('gtmsg').textContent='Error: '+r.error.message;return}
+    if(!r.data){$('gtmsg').textContent='No existe esa sala';return}
+    var role=st('gato_role_'+id);
+    if(role==='X'||role==='O'){gtEnter(id,role,r.data);return}
+    if(r.data.o_name){$('gtmsg').textContent='Esa sala ya está llena';return}
+    var u=await sb.from('games').update({o_name:gtName(),updated_at:new Date().toISOString()}).eq('id',id).is('o_name',null).select().maybeSingle();
+    if(u.error||!u.data){$('gtmsg').textContent='No pude unirme, intenta otra vez';return}
+    st('gato_role_'+id,'O');gtEnter(id,'O',u.data);
+  }
+  function gtEnter(id,role,row){
+    gtLeave();gt.id=id;gt.role=role;
+    gtStep('gtplay');$('gtcodeshow').textContent=id;
+    gtApply(row,true);
+    try{
+      gt.ch=gtClient().channel('gato-'+id)
+        .on('postgres_changes',{event:'*',schema:'public',table:'games',filter:'id=eq.'+id},function(p){if(p.new&&p.new.id===gt.id)gtApply(p.new)})
+        .subscribe();
+    }catch(e){}
+    gt.poll=setInterval(gtPoll,2000);
+  }
+  async function gtPoll(){
+    if(!gt.id)return;
+    var id=gt.id,r=await gtClient().from('games').select('*').eq('id',id).maybeSingle();
+    if(r.data&&gt.id===id)gtApply(r.data);
+  }
+  function gtApply(row,first){
+    var p=gt.row;
+    if(p&&p.board===row.board&&p.winner===row.winner&&p.o_name===row.o_name&&p.turn===row.turn&&p.x_wins===row.x_wins&&p.o_wins===row.o_wins&&p.draws===row.draws)return;
+    gt.row=row;
+    if(p&&row.board!==p.board&&row.board!=='---------'){
+      var last=row.turn==='X'?'O':'X';
+      if(last!==gt.role){sfx('flip');try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}}
+    }
+    if(row.winner){
+      var key=row.x_wins+'-'+row.o_wins+'-'+row.draws+'-'+row.winner;
+      if(gt.cel!==key){
+        gt.cel=key;
+        if(row.winner===gt.role){sfx('win');boom()}
+        else if(row.winner==='D')sfx('lane');
+        else sfx('over');
+      }
+    }
+    gtRender();
+  }
+  function gtRender(){
+    var r=gt.row;if(!r)return;
+    var me=gt.role,xn=r.x_name||'Jugador 1',on=r.o_name||'…';
+    $('gtscore').textContent=GT_MARK.X+' '+xn+' '+r.x_wins+'  ·  '+GT_MARK.O+' '+on+' '+r.o_wins+'  ·  Empates '+r.draws;
+    var s;
+    if(!r.o_name)s='Esperando a que se una tu amiga… Comparte el código 💌';
+    else if(r.winner==='D')s='¡Empate! 🤝';
+    else if(r.winner)s=(r.winner===me)?'¡Ganaste! 🎉':'Ganó '+(r.winner==='X'?xn:on)+' '+GT_MARK[r.winner];
+    else if(r.turn===me)s='Tu turno '+GT_MARK[me];
+    else s='Turno de '+(r.turn==='X'?xn:on)+'…';
+    $('gtstatus').textContent=s;
+    var line=r.winner&&r.winner!=='D'?gtLine(r.board):[],b=$('gtb');
+    b.textContent='';
+    for(var i=0;i<9;i++){
+      var c=document.createElement('button');c.className='gc';
+      var v=r.board[i];
+      c.textContent=v==='-'?'':GT_MARK[v];
+      if(line.indexOf(i)>=0)c.classList.add('win');
+      c.disabled=!(v==='-'&&!r.winner&&r.o_name&&r.turn===me);
+      (function(ix){c.onclick=function(){gtMove(ix)}})(i);
+      b.appendChild(c);
+    }
+    $('gtre').hidden=!r.winner;
+  }
+  async function gtMove(i){
+    var row=gt.row;
+    if(!row||gt.busy||row.winner||!row.o_name||row.turn!==gt.role||row.board[i]!=='-')return;
+    gt.busy=true;
+    var a=row.board.split('');a[i]=gt.role;var nb=a.join(''),w=gtWinner(nb);
+    var upd={board:nb,turn:gt.role==='X'?'O':'X',winner:w,updated_at:new Date().toISOString()};
+    if(w==='X')upd.x_wins=row.x_wins+1;else if(w==='O')upd.o_wins=row.o_wins+1;else if(w==='D')upd.draws=row.draws+1;
+    sfx('flip');
+    var r=await gtClient().from('games').update(upd).eq('id',gt.id).eq('board',row.board).select().maybeSingle();
+    gt.busy=false;
+    if(r.data)gtApply(r.data);
+  }
+  async function gtRematch(){
+    var row=gt.row;if(!row||!row.winner)return;
+    var t=row.winner==='X'?'O':(row.winner==='O'?'X':'X');
+    var r=await gtClient().from('games').update({board:'---------',turn:t,winner:null,updated_at:new Date().toISOString()}).eq('id',gt.id).eq('winner',row.winner).select().maybeSingle();
+    if(r.data){clearBoom();gtApply(r.data)}
+  }
+  $('gtnew').onclick=gtCreate;
+  $('gtjoin').onclick=gtJoin;
+  $('gtcode').addEventListener('keydown',function(e){if(e.key==='Enter')gtJoin()});
+  $('gtre').onclick=gtRematch;
+  $('gtshare').onclick=function(){
+    var txt='Juega conmigo al gato 🌸💖 Código de sala: '+gt.id+'  '+location.origin+location.pathname+'#gt';
+    if(navigator.share){navigator.share({title:'Gato en línea',text:txt}).catch(function(){})}
+    else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){$('gtstatus').textContent='Copiado ✓ Pégalo en un mensaje'}).catch(function(){})}
+  };
 
   // ================= PAC-FLOR =================
   var PW=15,PH=17,PS=21,pcv=$('pmc'),pcx=pcv.getContext('2d');
