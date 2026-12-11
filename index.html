@@ -62,9 +62,6 @@ button.g{font:inherit;font-weight:700;border:2px solid var(--line);border-radius
 .mc[data-n="1"]{color:#3b82f6}.mc[data-n="2"]{color:#22c55e}.mc[data-n="3"]{color:#ef4444}.mc[data-n="4"]{color:#a855f7}.mc[data-n="5"]{color:#f59e0b}.mc[data-n="6"]{color:#14b8a6}.mc[data-n="7"]{color:#ec4899}.mc[data-n="8"]{color:#64748b}
 #pmc{display:block;margin:0 auto;border-radius:14px;border:3px solid var(--line);touch-action:none;width:min(92vw,340px,calc((100dvh - 330px) * 315 / 357));height:auto;background:#2b0f1c}
 #flc{display:block;margin:0 auto;border-radius:14px;border:3px solid var(--line);touch-action:none;width:min(92vw,340px,calc((100dvh - 300px) * 320 / 480));height:auto;background:#ffd9e3}
-#gtname,#gtcode{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit;font-size:18px;text-align:center;-webkit-user-select:text;user-select:text;min-width:0}
-#gtname{width:min(80vw,260px)}
-#gtcode{width:140px;text-transform:uppercase;letter-spacing:3px}
 #gtb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(88vw,330px);margin:12px auto}
 .gc{aspect-ratio:1;border:0;border-radius:16px;background:var(--card);color:var(--ink);font-size:clamp(40px,14vw,58px);line-height:1;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.15);transition:transform .1s}
 .gc:active{transform:scale(.95)}
@@ -128,7 +125,7 @@ button.g{font:inherit;font-weight:700;border:2px solid var(--line);border-radius
       <button class="tile" data-g="ms"><span class="e">💣</span><b>Buscaminas</b><small>Con flores de bandera</small></button>
       <button class="tile" data-g="pm"><span class="e">😋</span><b>Pac-Flor</b><small>Come flores, huye de los bichos</small></button>
       <button class="tile" data-g="fl"><span class="e">🦋</span><b>Mariposa</b><small>Vuela entre las flores</small></button>
-      <button class="tile" data-g="gt"><span class="e">⭕</span><b>Gato en línea</b><small>Juega a distancia</small></button>
+      <button class="tile" data-g="gt"><span class="e">⭕</span><b>Gato en línea</b><small>Diego vs Yadii 💕</small></button>
     </div>
   </section>
 
@@ -168,15 +165,15 @@ button.g{font:inherit;font-weight:700;border:2px solid var(--line);border-radius
     </div>
     <div id="gtlobby" hidden>
       <div style="font-size:52px">🌸</div>
-      <p style="margin:6px 0">Tu nombre</p>
-      <input id="gtname" maxlength="14" placeholder="Ej. Ana" autocomplete="off">
-      <div class="row"><button class="t" id="gtnew">Crear sala</button></div>
-      <p style="margin:10px 0 4px">o únete con un código</p>
-      <div class="row" style="margin:0"><input id="gtcode" maxlength="6" placeholder="CÓDIGO" autocomplete="off"><button class="g" id="gtjoin">Unirme</button></div>
+      <p style="margin:6px 0 12px">¿Quién eres?</p>
+      <div class="grid">
+        <button class="tile" id="gtdiego"><span class="e">🌸</span><b>Diego</b></button>
+        <button class="tile" id="gtyadii"><span class="e">💖</span><b>Yadii</b></button>
+      </div>
       <div class="msg" id="gtmsg"></div>
     </div>
     <div id="gtplay" hidden>
-      <p class="sub" style="margin-bottom:4px">Sala <b id="gtcodeshow" style="letter-spacing:3px;font-size:22px"></b> <button class="g" id="gtshare" style="padding:4px 12px;margin-left:6px">Compartir</button></p>
+      <p class="sub" style="margin-bottom:4px"><b id="gtwho"></b> <button class="g" id="gtswitch" style="padding:4px 12px;margin-left:6px">No soy yo</button></p>
       <p class="sub" id="gtscore" style="margin-bottom:4px"></p>
       <div class="msg" id="gtstatus"></div>
       <div id="gtb"></div>
@@ -1311,7 +1308,8 @@ button.g{font:inherit;font-weight:700;border:2px solid var(--line);border-radius
   // ================= GATO EN LÍNEA (Supabase) =================
   var GT_LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
   var GT_MARK={X:'🌸',O:'💖'};
-  var gt={sb:null,id:null,role:null,row:null,ch:null,poll:null,busy:false,cel:'',ovTimer:null};
+  var GT_ROOM='DYDY';
+  var gt={sb:null,id:null,role:null,row:null,ch:null,poll:null,busy:false,cel:'',ovTimer:null,tok:0};
   function gtCfg(){
     var c=window.GATO_CONFIG||{};
     if(c.url&&c.key&&c.url.indexOf('supabase.co')>0&&c.url.indexOf('TU-')<0&&c.key.indexOf('TU-')<0)return c;
@@ -1334,16 +1332,16 @@ button.g{font:inherit;font-weight:700;border:2px solid var(--line);border-radius
     gtHideOv();
     if(gt.poll){clearInterval(gt.poll);gt.poll=null}
     if(gt.ch&&gt.sb){try{gt.sb.removeChannel(gt.ch)}catch(e){}}
-    gt.ch=null;gt.id=null;gt.row=null;gt.role=null;gt.cel='';gt.busy=false;
+    gt.ch=null;gt.id=null;gt.row=null;gt.role=null;gt.cel='';gt.busy=false;gt.tok++;
   }
   function gtReset(){
     gtLeave();
     if(!gtClient()){gtStep('gtsetup');return}
-    $('gtname').value=st('gato_name')||'';$('gtmsg').textContent='';
-    gtStep('gtlobby');
+    $('gtmsg').textContent='';
+    var who=st('gato_who');
+    if(who==='X'||who==='O')gtGo(who);
+    else gtStep('gtlobby');
   }
-  function gtName(){var n=$('gtname').value.trim().slice(0,14)||'Jugador';st('gato_name',n);return n}
-  function gtCode(){var a='ABCDEFGHJKMNPQRSTUVWXYZ23456789',s='';for(var i=0;i<4;i++)s+=a[Math.floor(Math.random()*a.length)];return s}
   function gtBaseWin(w){return w?w.split('|')[0]:null}
   function gtWinner(b){
     for(var i=0;i<GT_LINES.length;i++){var l=GT_LINES[i];if(b[l[0]]!=='-'&&b[l[0]]===b[l[1]]&&b[l[1]]===b[l[2]])return b[l[0]]}
@@ -1353,36 +1351,36 @@ button.g{font:inherit;font-weight:700;border:2px solid var(--line);border-radius
     for(var i=0;i<GT_LINES.length;i++){var l=GT_LINES[i];if(b[l[0]]!=='-'&&b[l[0]]===b[l[1]]&&b[l[1]]===b[l[2]])return l}
     return [];
   }
-  async function gtCreate(){
-    var sb=gtClient();if(!sb)return;
-    $('gtmsg').textContent='Creando sala…';
-    var name=gtName();
-    for(var t=0;t<6;t++){
-      var id=gtCode();
-      var r=await sb.from('games').insert({id:id,x_name:name}).select().single();
-      if(!r.error){st('gato_role_'+id,'X');gtEnter(id,'X',r.data);return}
-      if(r.error.code!=='23505'){$('gtmsg').textContent='No se pudo crear la sala: '+r.error.message;return}
-    }
-    $('gtmsg').textContent='Intenta otra vez.';
-  }
-  async function gtJoin(){
-    var sb=gtClient();if(!sb)return;
-    var id=$('gtcode').value.trim().toUpperCase();
-    if(id.length<3){$('gtmsg').textContent='Escribe el código de la sala';return}
-    $('gtmsg').textContent='Buscando sala…';
-    var r=await sb.from('games').select('*').eq('id',id).maybeSingle();
+  async function gtGo(role){
+    var sb=gtClient();if(!sb){gtStep('gtsetup');return}
+    st('gato_who',role);
+    gtStep('gtlobby');$('gtmsg').textContent='Entrando…';
+    var tok=gt.tok;
+    var r=await sb.from('games').select('*').eq('id',GT_ROOM).maybeSingle();
+    if(tok!==gt.tok)return;
     if(r.error){$('gtmsg').textContent='Error: '+r.error.message;return}
-    if(!r.data){$('gtmsg').textContent='No existe esa sala';return}
-    var role=st('gato_role_'+id);
-    if(role==='X'||role==='O'){gtEnter(id,role,r.data);return}
-    if(r.data.o_name){$('gtmsg').textContent='Esa sala ya está llena';return}
-    var u=await sb.from('games').update({o_name:gtName(),updated_at:new Date().toISOString()}).eq('id',id).is('o_name',null).select().maybeSingle();
-    if(u.error||!u.data){$('gtmsg').textContent='No pude unirme, intenta otra vez';return}
-    st('gato_role_'+id,'O');gtEnter(id,'O',u.data);
+    var row=r.data;
+    if(!row){
+      var ins=await sb.from('games').insert({id:GT_ROOM,x_name:'Diego',o_name:'Yadii'}).select().maybeSingle();
+      if(tok!==gt.tok)return;
+      if(ins.error||!ins.data){
+        // por si el otro la creó al mismo tiempo
+        var again=await sb.from('games').select('*').eq('id',GT_ROOM).maybeSingle();
+        if(tok!==gt.tok)return;
+        row=again.data;
+        if(!row){$('gtmsg').textContent='No se pudo abrir la partida'+(ins.error?': '+ins.error.message:'');return}
+      }else row=ins.data;
+    }else if(row.x_name!=='Diego'||row.o_name!=='Yadii'){
+      var up=await sb.from('games').update({x_name:'Diego',o_name:'Yadii'}).eq('id',GT_ROOM).select().maybeSingle();
+      if(tok!==gt.tok)return;
+      if(up.data)row=up.data;
+    }
+    $('gtmsg').textContent='';
+    gtEnter(GT_ROOM,role,row);
   }
   function gtEnter(id,role,row){
     gtLeave();gt.id=id;gt.role=role;
-    gtStep('gtplay');$('gtcodeshow').textContent=id;
+    gtStep('gtplay');$('gtwho').textContent='Eres '+(role==='X'?'Diego '+GT_MARK.X:'Yadii '+GT_MARK.O);
     gtApply(row,true);
     try{
       gt.ch=gtClient().channel('gato-'+id)
@@ -1416,7 +1414,8 @@ button.g{font:inherit;font-weight:700;border:2px solid var(--line);border-radius
       var key=row.x_wins+'-'+row.o_wins+'-'+row.draws+'-'+w;
       if(gt.cel!==key){
         gt.cel=key;
-        var xn=row.x_name||'Jugador 1',on=row.o_name||'Jugador 2';
+        if(!first){
+        var xn=row.x_name||'Diego',on=row.o_name||'Yadii';
         var wName=w==='X'?xn:on;
 
         if(w==='D'){
@@ -1439,18 +1438,18 @@ button.g{font:inherit;font-weight:700;border:2px solid var(--line);border-radius
             $('gtend').classList.add('show');
           }
         },w==='D'?700:1850); // Sale el mensaje justo después de la explosión
+        }
       }
     }
     gtRender();
   }
   function gtRender(){
     var r=gt.row;if(!r)return;
-    var me=gt.role,xn=r.x_name||'Jugador 1',on=r.o_name||'…';
+    var me=gt.role,xn=r.x_name||'Jugador 1',on=r.o_name||'Yadii';
     var w=gtBaseWin(r.winner);
     $('gtscore').textContent=GT_MARK.X+' '+xn+' '+r.x_wins+'  ·  '+GT_MARK.O+' '+on+' '+r.o_wins+'  ·  Empates '+r.draws;
     var s;
-    if(!r.o_name)s='Esperando a que se una tu amiga… Comparte el código 💌';
-    else if(w==='D')s='¡Empate! 🤝';
+    if(w==='D')s='¡Empate! 🤝';
     else if(w)s=(w===me)?'¡Ganaste! 🎉':'Ganó '+(w==='X'?xn:on)+' '+GT_MARK[w];
     else if(r.turn===me)s='Tu turno '+GT_MARK[me];
     else s='Turno de '+(r.turn==='X'?xn:on)+'…';
@@ -1537,19 +1536,14 @@ button.g{font:inherit;font-weight:700;border:2px solid var(--line);border-radius
       if(r.data)gtApply(r.data);
     }
   }
-  $('gtnew').onclick=gtCreate;
-  $('gtjoin').onclick=gtJoin;
-  $('gtcode').addEventListener('keydown',function(e){if(e.key==='Enter')gtJoin()});
+  $('gtdiego').onclick=function(){gtGo('X')};
+  $('gtyadii').onclick=function(){gtGo('O')};
+  $('gtswitch').onclick=function(){gtLeave();st('gato_who','');gtReset()};
   $('gtre').onclick=gtRematch;
   $('gtrev').onclick=gtRematch;
   $('gtout').onclick=function(){
     gtLeave();
     document.querySelector('#v-gt [data-back]').click();
-  };
-  $('gtshare').onclick=function(){
-    var txt='Juega conmigo al gato 🌸💖 Código de sala: '+gt.id+'  '+location.origin+location.pathname+'#gt';
-    if(navigator.share){navigator.share({title:'Gato en línea',text:txt}).catch(function(){})}
-    else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){$('gtstatus').textContent='Copiado ✓ Pégalo en un mensaje'}).catch(function(){})}
   };
 
   // ================= PAC-FLOR =================
