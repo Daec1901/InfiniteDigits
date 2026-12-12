@@ -1,5 +1,5 @@
 // Sorpresa: candado con código
-var CODE='1234'; // <-- cambia aquí el código de la sorpresa
+var CODE='1005'; // <-- cambia aquí el código de la sorpresa
 var unlocked=false,spOn=false;
 function openLock(){$('lkm').textContent='';$('code').value='';$('lk').classList.add('show');setTimeout(function(){$('code').focus()},50)}
 function tryCode(){
