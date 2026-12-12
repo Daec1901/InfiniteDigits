@@ -1,7 +1,7 @@
 // Batalla naval (Supabase)
 // ================= BATALLA NAVAL (Supabase) =================
 // board = fase:flotaX:flotaO:disparosX:disparosO   (fase S = acomodando, P = jugando)
-var NV_ROOM='DYNV',NV_N=8,NV_LENS=[4,3,3,2,2];
+var NV_ROOM='DYN5',NV_N=8,NV_LENS=[5,4,3,3,2];
 var NV_D=new Array(NV_N*NV_N+1).join('-');
 var NV_E='S:::'+NV_D+':'+NV_D;
 var nv={id:null,role:null,row:null,ch:null,poll:null,busy:false,cel:'',ovTimer:null,tok:0,draft:null,msg:'',lastMine:-1,lastOpp:-1,newMine:-1,newOpp:-1};
@@ -166,6 +166,16 @@ function nvApply(row,first){
   }
   nvRender();
 }
+// clases de un barco: color por barco y uniones con las casillas vecinas del mismo barco
+function nvShipCls(f,i){
+  var id=f.cell[i];if(id<0)return '';
+  var cls='ship s'+id,r=Math.floor(i/NV_N),c=i%NV_N;
+  if(c>0&&f.cell[i-1]===id)cls+=' jl';
+  if(c<NV_N-1&&f.cell[i+1]===id)cls+=' jr';
+  if(r>0&&f.cell[i-NV_N]===id)cls+=' ju';
+  if(r<NV_N-1&&f.cell[i+NV_N]===id)cls+=' jd';
+  return cls;
+}
 function nvCell(cls,txt){
   var c=document.createElement('button');c.className='nvc'+(cls?' '+cls:'');
   if(txt){var sp=document.createElement('span');sp.textContent=txt;sp.style.display='block';c.appendChild(sp)}
@@ -192,10 +202,10 @@ function nvRender(){
     $('nvmt').textContent='⚓ Tu flota';
     $('nvinfo').textContent='';
     $('nvstatus').textContent=ready?('Flota lista ✅ Esperando a '+othName+'…'):('Acomoda tu flota'+(othStr?' ('+othName+' ya está lista)':'')+' ⚓');
-    $('nvhint').textContent=ready?'':'Pulsa "Reacomodar" hasta que te guste y luego "¡Listo!".';
-    mm.className='nvb';
+    $('nvhint').textContent=ready?'':'Arrastra los barcos para moverlos y toca uno para girarlo. 🎲 Aleatorio los acomoda al azar. Cuando te guste, pulsa ¡Listo!.';
+    mm.className='nvb'+(ready?'':' edit');
     var f=nvDecode(ready?myStr:nv.draft);
-    for(i=0;i<NV_N*NV_N;i++)mm.appendChild(nvCell(f&&f.cell[i]>=0?'ship':'',''));
+    for(i=0;i<NV_N*NV_N;i++){var ce=nvCell(f?nvShipCls(f,i):'','');ce.dataset.i=i;mm.appendChild(ce)}
     return;
   }
 
@@ -213,16 +223,17 @@ function nvRender(){
   var canFire=!w&&r.turn===me&&!nv.busy;
   var enSunk=0,mySunk=0;
   for(i=0;i<enF.ships.length;i++){if(nvSunk(enF,mS,i))enSunk++;if(nvSunk(myF,oS,i))mySunk++}
-  $('nvrt').textContent='🎯 Radar de '+othName+' · hundidos '+enSunk+'/'+enF.ships.length;
+  var left=enF.ships.filter(function(sh,k){return !nvSunk(enF,mS,k)}).map(function(sh){return sh.len}).join(' · ');
+  $('nvrt').textContent='🎯 Radar de '+othName+(left?' · faltan barcos de: '+left:' · ¡todos hundidos!');
   $('nvmt').textContent='⚓ Mi flota · me quedan '+(myF.ships.length-mySunk)+'/'+myF.ships.length;
   rm.className='nvb'+(canFire?' mine':'');
   mm.className='nvb sm';
   for(i=0;i<NV_N*NV_N;i++){
     var id=enF.cell[i],cls='',txt='';
     if(mS[i]==='x'){
-      if(id>=0){if(nvSunk(enF,mS,id)){cls='sunk';txt='🔥'}else{cls='hit';txt='💥'}}
+      if(id>=0){if(nvSunk(enF,mS,id)){cls=nvShipCls(enF,i)+' sunk';txt='🔥'}else{cls='hit';txt='💥'}}
       else txt='💧';
-    }else if(w&&id>=0)cls='ship reveal';
+    }else if(w&&id>=0)cls=nvShipCls(enF,i)+' reveal';
     if(i===nv.lastMine)cls+=' last';
     if(i===nv.newMine)cls+=' new';
     if(canFire&&mS[i]!=='x')cls+=' fire';
@@ -233,9 +244,9 @@ function nvRender(){
   for(i=0;i<NV_N*NV_N;i++){
     var id2=myF.cell[i],cls2='',txt2='';
     if(oS[i]==='x'){
-      if(id2>=0){if(nvSunk(myF,oS,id2)){cls2='ship sunk';txt2='🔥'}else{cls2='ship hit';txt2='💥'}}
+      if(id2>=0){if(nvSunk(myF,oS,id2)){cls2=nvShipCls(myF,i)+' sunk';txt2='🔥'}else{cls2=nvShipCls(myF,i)+' hit';txt2='💥'}}
       else txt2='💧';
-    }else if(id2>=0)cls2='ship';
+    }else if(id2>=0)cls2=nvShipCls(myF,i);
     if(i===nv.lastOpp)cls2+=' last';
     if(i===nv.newOpp)cls2+=' new';
     mm.appendChild(nvCell(cls2,txt2));
@@ -316,6 +327,79 @@ async function nvRematch(){
     if(r.data)nvApply(r.data);
   }
 }
+// ---- mover y girar los barcos con el dedo (mientras acomodas la flota)
+function nvShipCells(str,i,over){
+  var r=+str[i*3],c=+str[i*3+1],d=str[i*3+2];
+  if(over){r=over.r;c=over.c;d=over.d}
+  var cs=[];
+  for(var j=0;j<NV_LENS[i];j++)cs.push((d==='H'?r:r+j)*NV_N+(d==='H'?c+j:c));
+  return {r:r,c:c,d:d,cells:cs};
+}
+function nvFits(str,i,r,c,d){
+  var L=NV_LENS[i];
+  if(r<0||c<0||r>=NV_N||c>=NV_N)return false;
+  if(d==='H'?c+L>NV_N:r+L>NV_N)return false;
+  var mine=nvShipCells(str,i,{r:r,c:c,d:d}).cells;
+  for(var k=0;k<NV_LENS.length;k++){
+    if(k===i)continue;
+    var o=nvShipCells(str,k).cells;
+    for(var a=0;a<mine.length;a++)if(o.indexOf(mine[a])>=0)return false;
+  }
+  return true;
+}
+function nvSetShip(str,i,r,c,d){return str.substr(0,i*3)+r+''+c+d+str.substr(i*3+3)}
+function nvEditable(){
+  var s=nv.row?nvParse(nv.row.board):null;
+  return !!(s&&s.phase==='S'&&nv.draft&&!(nv.role==='X'?s.xf:s.of));
+}
+function nvCellAt(x,y){
+  var el=document.elementFromPoint(x,y);
+  el=el&&el.closest?el.closest('.nvc'):null;
+  return (el&&el.dataset.i!==undefined)?+el.dataset.i:-1;
+}
+function nvRotate(id,grab){
+  var sh=nvShipCells(nv.draft,id),nd=sh.d==='H'?'V':'H';
+  var pr=sh.d==='H'?sh.r:sh.r+grab,pc=sh.d==='H'?sh.c+grab:sh.c;
+  var wr=nd==='V'?pr-grab:pr,wc=nd==='V'?pc:pc-grab,best=null,bd=1e9;
+  for(var r=0;r<NV_N;r++)for(var c=0;c<NV_N;c++){
+    if(!nvFits(nv.draft,id,r,c,nd))continue;
+    var dd=Math.abs(r-wr)+Math.abs(c-wc);
+    if(dd<bd){bd=dd;best=[r,c]}
+  }
+  if(!best){sfx('hit');$('nvhint').textContent='Ese barco no cabe girado aquí. Muévelo primero 🙂';return}
+  nv.draft=nvSetShip(nv.draft,id,best[0],best[1],nd);
+  sfx('flip');nvRender();
+}
+var nvDrag=null;
+(function(){
+  var mm=$('nvm');
+  mm.addEventListener('pointerdown',function(e){
+    if(!nvEditable())return;
+    var ix=nvCellAt(e.clientX,e.clientY);if(ix<0)return;
+    var f=nvDecode(nv.draft),id=f?f.cell[ix]:-1;if(id<0)return;
+    e.preventDefault();
+    try{mm.setPointerCapture(e.pointerId)}catch(x){}
+    nvDrag={id:id,grab:nvShipCells(nv.draft,id).cells.indexOf(ix),moved:false,sx:e.clientX,sy:e.clientY};
+  });
+  mm.addEventListener('pointermove',function(e){
+    if(!nvDrag||!nvEditable())return;
+    if(Math.abs(e.clientX-nvDrag.sx)+Math.abs(e.clientY-nvDrag.sy)>10)nvDrag.moved=true;
+    var h=nvCellAt(e.clientX,e.clientY);if(h<0)return;
+    var cur=nvShipCells(nv.draft,nvDrag.id),d=cur.d;
+    var r=Math.floor(h/NV_N)-(d==='V'?nvDrag.grab:0),c=h%NV_N-(d==='H'?nvDrag.grab:0);
+    if((r!==cur.r||c!==cur.c)&&nvFits(nv.draft,nvDrag.id,r,c,d)){
+      nv.draft=nvSetShip(nv.draft,nvDrag.id,r,c,d);nvDrag.moved=true;
+      sfx('flip');nvRender();
+    }
+  });
+  function end(){
+    if(!nvDrag)return;
+    var d=nvDrag;nvDrag=null;
+    if(!d.moved&&nvEditable())nvRotate(d.id,d.grab);
+  }
+  mm.addEventListener('pointerup',end);
+  mm.addEventListener('pointercancel',function(){nvDrag=null});
+})();
 $('nvdiego').onclick=function(){nvGo('X')};
 $('nvyadii').onclick=function(){nvGo('O')};
 $('nvswitch').onclick=function(){nvLeave();st('gato_who','');nvReset()};

@@ -76,22 +76,23 @@ button.g{font:inherit;font-weight:700;border:2px solid var(--line);border-radius
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nvc:not(.ship):not(.hit){background:#2b5278}}
 :root[data-theme="dark"] .nvc:not(.ship):not(.hit){background:#2b5278}
 .nvc.hit{background:#ff9db8}
-.nvc.ship{background:var(--sc,#e0457b);box-shadow:inset 0 3px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.25)}
-.nvc.s0{--sc:#e0457b}
-.nvc.s1{--sc:#8e5bff}
-.nvc.s2{--sc:#f08c00}
-.nvc.s3{--sc:#2fa05a}
-.nvc.s4{--sc:#b0713f}
-.nvc.sunk{--sc:#4a1f2e}
-.nvc.ship.hit{filter:brightness(.82)}
-.nvc.ship.reveal{opacity:.6}
-.nvc.jl{border-top-left-radius:0;border-bottom-left-radius:0}
-.nvc.jr{border-top-right-radius:0;border-bottom-right-radius:0}
-.nvc.ju{border-top-left-radius:0;border-top-right-radius:0}
-.nvc.jd{border-bottom-left-radius:0;border-bottom-right-radius:0}
-.nvc.jr::after{content:"";position:absolute;top:0;bottom:0;right:calc(var(--g)*-1);width:var(--g);background:var(--sc);box-shadow:inset 0 3px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.25)}
-.nvc.jd::after{content:"";position:absolute;left:0;right:0;bottom:calc(var(--g)*-1);height:var(--g);background:var(--sc)}
-.nvc.ju,.nvc.jd{box-shadow:inset 3px 0 0 rgba(255,255,255,.35),inset -3px 0 0 rgba(0,0,0,.25)}
+.nvc.ship{background:var(--tint,#fff);border:3px solid var(--bc,#e11d48);color:#12466e}
+.nvc.s0{--bc:#e11d48;--tint:#ffe4e6}
+.nvc.s1{--bc:#7c3aed;--tint:#ede9fe}
+.nvc.s2{--bc:#f97316;--tint:#ffedd5}
+.nvc.s3{--bc:#16a34a;--tint:#dcfce7}
+.nvc.s4{--bc:#eab308;--tint:#fef9c3}
+.nvc.sunk{background:#4a1f2e}
+.nvc.ship.hit{filter:brightness(.92)}
+.nvc.ship.reveal{opacity:.75}
+.nvc.jl{border-left-width:0;border-top-left-radius:0;border-bottom-left-radius:0}
+.nvc.jr{border-right-width:0;border-top-right-radius:0;border-bottom-right-radius:0}
+.nvc.ju{border-top-width:0;border-top-left-radius:0;border-top-right-radius:0}
+.nvc.jd{border-bottom-width:0;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.nvc.jr::after{content:"";position:absolute;top:-3px;bottom:-3px;right:calc(var(--g)*-1);width:var(--g);background:inherit;border-top:3px solid var(--bc);border-bottom:3px solid var(--bc)}
+.nvc.jd::after{content:"";position:absolute;left:-3px;right:-3px;bottom:calc(var(--g)*-1);height:var(--g);background:inherit;border-left:3px solid var(--bc);border-right:3px solid var(--bc)}
+#nvm.edit{touch-action:none}
+#nvm.edit .nvc.ship{cursor:grab}
 .nvc.fire{cursor:pointer}
 .nvb.mine .nvc.fire:hover{filter:brightness(1.08)}
 .nvc.last{box-shadow:0 0 0 3px #fde047 inset}
