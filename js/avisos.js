@@ -42,6 +42,36 @@ function nvMid(row,me,on,oth,G){
   var fired=(s2.xs+s2.os).indexOf('x')>=0;
   return {k:'nv|t|'+row.board,room:G.room,view:G.view,msg:fired?on+' ya disparó en Batalla naval 💥, ¡te toca!':'¡Las dos flotas están listas! Te toca disparar 🎯',btn:'Jugar'};
 }
+// ---- estado de cada juego en línea, debajo de su nombre en el menú
+var TILE_DEF='Diego vs Yadii 💕';
+function tileText(row,me,G){
+  var oth=me==='X'?'O':'X',on=oth==='X'?'Diego':'Yadii',w=gtBaseWin(row.winner);
+  if(w){
+    if(w==='D')return {t:'Empate 🤝 · ¿otra partida?'};
+    return {t:(w===me?'Ganaste 🎉':'Ganó '+on)+' · ¿otra partida?'};
+  }
+  if(G.view==='nv'){
+    var s=nvParse(row.board);if(!s)return null;
+    if(s.phase==='S'){
+      var myF=me==='X'?s.xf:s.of,otF=me==='X'?s.of:s.xf;
+      if(!myF&&!otF)return {t:'Sin partida en juego'};
+      if(!myF)return {t:'Acomoda tu flota ⚓',my:true};
+      return {t:'Esperando a '+on+' ⚓'};
+    }
+    return row.turn===me?{t:'¡Tu turno! 🎯',my:true}:{t:'Turno de '+on+'…'};
+  }
+  if(row.board===G.empty)return {t:'Sin partida en juego'};
+  return row.turn===me?{t:'¡Tu turno! '+GT_MARK[me],my:true}:{t:'Turno de '+on+'…'};
+}
+function tileStatus(rows,who){
+  noteGames().forEach(function(G){
+    var el=document.querySelector('[data-g="'+G.view+'"]'),sm=el&&el.querySelector('small');
+    if(!el||!sm)return;
+    var row=rows.filter(function(q){return q.id===G.room})[0],o=row?tileText(row,who,G):null;
+    sm.textContent=o?o.t:TILE_DEF;
+    el.classList.toggle('myturn',!!(o&&o.my));
+  });
+}
 async function noteCheck(){
   // jugando algo (cualquier juego): ningún aviso
   if($('home').hidden){noteHide();return}
@@ -54,6 +84,7 @@ async function noteCheck(){
     var r=await gtClient().from('games').select('*').in('id',games.map(function(G){return G.room}));
     if($('home').hidden){noteHide();return}          // entraste a jugar mientras cargaba
     var rows=r.data||[],pd=null;
+    tileStatus(rows,who);
     for(var i=0;i<games.length&&!pd;i++){
       var G=games[i],row=rows.filter(function(q){return q.id===G.room})[0];
       if(row)pd=notePending(row,who,G);

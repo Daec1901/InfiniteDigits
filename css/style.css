@@ -156,3 +156,7 @@ button.g{font:inherit;font-weight:700;border:2px solid var(--line);border-radius
 #gbox.open #grays{opacity:.9}
 .gsp{position:absolute;bottom:-40px;z-index:0;pointer-events:none;opacity:.85;animation:gup linear forwards}
 @keyframes gup{to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
+
+/* estado de los juegos en línea en el menú */
+.tile.myturn{border-color:var(--accent)}
+.tile.myturn small{color:var(--accent);font-weight:700;opacity:1}
