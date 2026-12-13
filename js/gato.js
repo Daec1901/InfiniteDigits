@@ -91,10 +91,10 @@ async function gtPoll(){
 function gtApply(row,first){
   var p=gt.row;
   if(p&&p.board===row.board&&p.winner===row.winner&&p.o_name===row.o_name&&p.turn===row.turn&&p.x_wins===row.x_wins&&p.o_wins===row.o_wins&&p.draws===row.draws)return;
-  gt.row=row;
+  gt.row=row;noteSeen(GT_ROOM,row);
   var w=gtBaseWin(row.winner);
 
-  // Si ambos aceptaron revancha y el tablero se reinició, cerrar el modal
+  // Si alguien empezó una partida nueva (el tablero se reinició), cerrar el modal
   if(!w&&p&&gtBaseWin(p.winner)){
     gtHideOv();
   }
@@ -122,7 +122,7 @@ function gtApply(row,first){
         boom(); // Explotan las flores primero
         $('gtem').textContent=GT_MARK[w];
         $('gth2').textContent='¡Ganó '+wName+'!';
-        $('gttxt').textContent=(w===gt.role)?'¡Excelente partida! 🎉':'¿Quieres la revancha? ✨';
+        $('gttxt').textContent=(w===gt.role)?'¡Excelente partida! 🎉':'¿Jugamos otra partida? ✨';
       }
 
       if(gt.ovTimer)clearTimeout(gt.ovTimer);
@@ -132,16 +132,6 @@ function gtApply(row,first){
           $('gtend').classList.add('show');
         }
       },w==='D'?700:1850); // Sale el mensaje justo después de la explosión
-      }else{
-        // Entraste y la partida ya había terminado: si el otro pidió revancha, te lo pregunta
-        var rw=row.winner||'',oth=gt.role==='X'?'O':'X';
-        if(rw.indexOf('|R'+oth)>=0&&rw.indexOf('|R'+gt.role)<0){
-          var xn2=row.x_name||'Diego',on2=row.o_name||'Yadii';
-          $('gtem').textContent=w==='D'?'🤝':GT_MARK[w];
-          $('gth2').textContent=w==='D'?'¡Empate!':'¡Ganó '+(w==='X'?xn2:on2)+'!';
-          $('gttxt').textContent='';
-          $('gtend').classList.add('show');
-        }
       }
     }
   }
@@ -171,26 +161,11 @@ function gtRender(){
     b.appendChild(c);
   }
 
-  // Actualizar estado del botón y contador "1 de 2" de revancha
-  if(w){
-    var raw=r.winner||'';
-    var vX=raw.indexOf('|RX')>=0,vO=raw.indexOf('|RO')>=0;
-    var cnt=(vX?1:0)+(vO?1:0);
-    var iVoted=(me==='X'&&vX)||(me==='O'&&vO);
-    var oth=me==='X'?'O':'X',othName=oth==='X'?xn:on,othVoted=(oth==='X'?vX:vO);
-    var ask=othVoted&&!iVoted;
-    $('gtrematch').textContent=ask?(othName+' te pidió la revancha 💕'):(iVoted?'Esperando a '+othName+'… ⏳':'');
-    $('gtrev').disabled=iVoted;
-    $('gtrev').textContent=iVoted?'Esperando… ⏳':(ask?'Aceptar revancha':'Revancha');
-    $('gtre').hidden=false;
-    $('gtre').disabled=iVoted;
-    $('gtre').textContent=iVoted?'Esperando a '+othName+'…':(ask?'Aceptar revancha 💕':'Revancha');
-  }else{
-    $('gtrematch').textContent='';
-    $('gtrev').disabled=false;
-    $('gtrev').textContent='Revancha';
-    $('gtre').hidden=true;
-  }
+  // Al terminar: un solo botón para empezar una partida nueva
+  $('gtrematch').textContent='';
+  $('gtrev').disabled=false;$('gtrev').textContent='Nueva partida';
+  $('gtre').textContent='Nueva partida';$('gtre').disabled=false;
+  $('gtre').hidden=!w;
 }
 async function gtMove(i){
   var row=gt.row;
@@ -205,42 +180,18 @@ async function gtMove(i){
   if(r.data)gtApply(r.data);
 }
 async function gtRematch(){
-  var row=gt.row;
-  var w=row?gtBaseWin(row.winner):null;
+  var row=gt.row,w=row?gtBaseWin(row.winner):null;
   if(!row||!w||gt.busy)return;
   gt.busy=true;
-
-  // Leer el registro más reciente por si el otro jugador pulsó al mismo instante
+  // leer lo más reciente por si el otro ya empezó una partida nueva
   var fresh=await gtClient().from('games').select('*').eq('id',gt.id).maybeSingle();
-  var cur=fresh.data||row;
-  var cw=gtBaseWin(cur.winner);
+  var cur=fresh.data||row,cw=gtBaseWin(cur.winner);
   if(!cw){gt.busy=false;gtApply(cur);return}
-
-  var raw=cur.winner;
-  var tag='|R'+gt.role;
-  if(raw.indexOf(tag)<0)raw+=tag;
-
-  var both=(raw.indexOf('|RX')>=0&&raw.indexOf('|RO')>=0);
-  if(both){
-    // ¡2 de 2! Reiniciar tablero y alternar turno inicial
-    var t=cw==='X'?'O':(cw==='O'?'X':'X');
-    var r=await gtClient().from('games').update({
-      board:'---------',
-      turn:t,
-      winner:null,
-      updated_at:new Date().toISOString()
-    }).eq('id',gt.id).select().maybeSingle();
-    gt.busy=false;
-    if(r.data){gtHideOv();gtApply(r.data)}
-  }else{
-    // 1 de 2: registrar voto en Supabase para que el otro lo vea al instante
-    var r=await gtClient().from('games').update({
-      winner:raw,
-      updated_at:new Date().toISOString()
-    }).eq('id',gt.id).select().maybeSingle();
-    gt.busy=false;
-    if(r.data)gtApply(r.data);
-  }
+  var t=cw==='X'?'O':(cw==='O'?'X':'X'); // empieza quien perdió
+  var r=await gtClient().from('games').update({board:'---------',turn:t,winner:null,updated_at:new Date().toISOString()}).eq('id',gt.id).eq('winner',cur.winner).select().maybeSingle();
+  gt.busy=false;
+  if(r.data){noteMine(GT_ROOM,r.data);gtHideOv();gtApply(r.data)}
+  else{var again=await gtClient().from('games').select('*').eq('id',gt.id).maybeSingle();if(again.data)gtApply(again.data)}
 }
 $('gtdiego').onclick=function(){gtGo('X')};
 $('gtyadii').onclick=function(){gtGo('O')};

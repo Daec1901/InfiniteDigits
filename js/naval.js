@@ -113,7 +113,7 @@ async function nvPoll(){
 function nvApply(row,first){
   var p=nv.row;
   if(p&&p.board===row.board&&p.winner===row.winner&&p.turn===row.turn&&p.x_wins===row.x_wins&&p.o_wins===row.o_wins&&p.draws===row.draws)return;
-  nv.row=row;
+  nv.row=row;noteSeen(NV_ROOM,row);
   var w=gtBaseWin(row.winner);
   if(!w&&p&&gtBaseWin(p.winner)){nvHideOv();nv.msg='';nv.lastMine=-1;nv.lastOpp=-1;nv.draft=nvRandFleet()}
   // ¿qué disparos son nuevos?
@@ -147,20 +147,12 @@ function nvApply(row,first){
         boom();
         $('nvem').textContent=GT_MARK[w];
         $('nvh2').textContent='¡Ganó '+(w==='X'?xn:on)+'!';
-        $('nvtxt').textContent=(w===nv.role)?'¡Hundiste toda la flota! 🎉':'¿Quieres la revancha? ✨';
+        $('nvtxt').textContent=(w===nv.role)?'¡Hundiste toda la flota! 🎉':'¿Jugamos otra partida? ✨';
         if(nv.ovTimer)clearTimeout(nv.ovTimer);
         var curId=nv.id;
         nv.ovTimer=setTimeout(function(){
           if(nv.id===curId&&nv.row&&gtBaseWin(nv.row.winner))$('nvend').classList.add('show');
         },1850);
-      }else{
-        var rw=row.winner||'',oth=nv.role==='X'?'O':'X';
-        if(rw.indexOf('|R'+oth)>=0&&rw.indexOf('|R'+nv.role)<0){
-          $('nvem').textContent=GT_MARK[w];
-          $('nvh2').textContent='¡Ganó '+(w==='X'?xn:on)+'!';
-          $('nvtxt').textContent='';
-          $('nvend').classList.add('show');
-        }
       }
     }
   }
@@ -251,20 +243,11 @@ function nvRender(){
     if(i===nv.newOpp)cls2+=' new';
     mm.appendChild(nvCell(cls2,txt2));
   }
-  // revancha
-  if(w){
-    var raw=r.winner||'',vX=raw.indexOf('|RX')>=0,vO=raw.indexOf('|RO')>=0;
-    var iVoted=(me==='X'&&vX)||(me==='O'&&vO),othVoted=(oth==='X'?vX:vO),ask=othVoted&&!iVoted;
-    $('nvrematch').textContent=ask?(othName+' te pidió la revancha 💕'):(iVoted?'Esperando a '+othName+'… ⏳':'');
-    $('nvrev').disabled=iVoted;
-    $('nvrev').textContent=iVoted?'Esperando… ⏳':(ask?'Aceptar revancha':'Revancha');
-    $('nvre').hidden=false;$('nvre').disabled=iVoted;
-    $('nvre').textContent=iVoted?'Esperando a '+othName+'…':(ask?'Aceptar revancha 💕':'Revancha');
-  }else{
-    $('nvrematch').textContent='';
-    $('nvrev').disabled=false;$('nvrev').textContent='Revancha';
-    $('nvre').hidden=true;
-  }
+  // Al terminar: un solo botón para empezar una partida nueva
+  $('nvrematch').textContent='';
+  $('nvrev').disabled=false;$('nvrev').textContent='Nueva partida';
+  $('nvre').textContent='Nueva partida';$('nvre').disabled=false;
+  $('nvre').hidden=!w;
 }
 async function nvReady(){
   if(nv.busy||!nv.id)return;
@@ -313,19 +296,11 @@ async function nvRematch(){
   var fresh=await gtClient().from('games').select('*').eq('id',nv.id).maybeSingle();
   var cur=fresh.data||row,cw=gtBaseWin(cur.winner);
   if(!cw){nv.busy=false;nvApply(cur);return}
-  var raw=cur.winner,tag='|R'+nv.role;
-  if(raw.indexOf(tag)<0)raw+=tag;
-  var both=(raw.indexOf('|RX')>=0&&raw.indexOf('|RO')>=0),r;
-  if(both){
-    var t=cw==='X'?'O':'X';
-    r=await gtClient().from('games').update({board:NV_E,turn:t,winner:null,updated_at:new Date().toISOString()}).eq('id',nv.id).select().maybeSingle();
-    nv.busy=false;
-    if(r.data){nvHideOv();nvApply(r.data)}
-  }else{
-    r=await gtClient().from('games').update({winner:raw,updated_at:new Date().toISOString()}).eq('id',nv.id).select().maybeSingle();
-    nv.busy=false;
-    if(r.data)nvApply(r.data);
-  }
+  var t=cw==='X'?'O':'X';
+  var r=await gtClient().from('games').update({board:NV_E,turn:t,winner:null,updated_at:new Date().toISOString()}).eq('id',nv.id).eq('winner',cur.winner).select().maybeSingle();
+  nv.busy=false;
+  if(r.data){noteMine(NV_ROOM,r.data);nvHideOv();nvApply(r.data)}
+  else{var again=await gtClient().from('games').select('*').eq('id',nv.id).maybeSingle();if(again.data)nvApply(again.data)}
 }
 // ---- mover y girar los barcos con el dedo (mientras acomodas la flota)
 function nvShipCells(str,i,over){

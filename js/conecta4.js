@@ -84,7 +84,7 @@ async function c4Poll(){
 function c4Apply(row,first){
   var p=c4.row;
   if(p&&p.board===row.board&&p.winner===row.winner&&p.turn===row.turn&&p.x_wins===row.x_wins&&p.o_wins===row.o_wins&&p.draws===row.draws)return;
-  c4.row=row;
+  c4.row=row;noteSeen(C4_ROOM,row);
   var w=gtBaseWin(row.winner);
   if(!w&&p&&gtBaseWin(p.winner))c4HideOv();
   c4.anim=-1;
@@ -106,21 +106,13 @@ function c4Apply(row,first){
           boom();
           $('c4em').textContent=GT_MARK[w];
           $('c4h2').textContent='¡Ganó '+(w==='X'?xn:on)+'!';
-          $('c4txt').textContent=(w===c4.role)?'¡Excelente partida! 🎉':'¿Quieres la revancha? ✨';
+          $('c4txt').textContent=(w===c4.role)?'¡Excelente partida! 🎉':'¿Jugamos otra partida? ✨';
         }
         if(c4.ovTimer)clearTimeout(c4.ovTimer);
         var curId=c4.id;
         c4.ovTimer=setTimeout(function(){
           if(c4.id===curId&&c4.row&&gtBaseWin(c4.row.winner))$('c4end').classList.add('show');
         },w==='D'?700:1850);
-      }else{
-        var rw=row.winner||'',oth=c4.role==='X'?'O':'X';
-        if(rw.indexOf('|R'+oth)>=0&&rw.indexOf('|R'+c4.role)<0){
-          $('c4em').textContent=w==='D'?'🤝':GT_MARK[w];
-          $('c4h2').textContent=w==='D'?'¡Empate!':'¡Ganó '+(w==='X'?xn:on)+'!';
-          $('c4txt').textContent='';
-          $('c4end').classList.add('show');
-        }
       }
     }
   }
@@ -153,22 +145,11 @@ function c4Render(){
     (function(col){c.onclick=function(){c4Move(col)}})(i%C4_W);
     b.appendChild(c);
   }
-  if(w){
-    var raw=r.winner||'',vX=raw.indexOf('|RX')>=0,vO=raw.indexOf('|RO')>=0;
-    var iVoted=(me==='X'&&vX)||(me==='O'&&vO);
-    var oth=me==='X'?'O':'X',othName=oth==='X'?xn:on,othVoted=(oth==='X'?vX:vO);
-    var ask=othVoted&&!iVoted;
-    $('c4rematch').textContent=ask?(othName+' te pidió la revancha 💕'):(iVoted?'Esperando a '+othName+'… ⏳':'');
-    $('c4rev').disabled=iVoted;
-    $('c4rev').textContent=iVoted?'Esperando… ⏳':(ask?'Aceptar revancha':'Revancha');
-    $('c4re').hidden=false;
-    $('c4re').disabled=iVoted;
-    $('c4re').textContent=iVoted?'Esperando a '+othName+'…':(ask?'Aceptar revancha 💕':'Revancha');
-  }else{
-    $('c4rematch').textContent='';
-    $('c4rev').disabled=false;$('c4rev').textContent='Revancha';
-    $('c4re').hidden=true;
-  }
+  // Al terminar: un solo botón para empezar una partida nueva
+  $('c4rematch').textContent='';
+  $('c4rev').disabled=false;$('c4rev').textContent='Nueva partida';
+  $('c4re').textContent='Nueva partida';$('c4re').disabled=false;
+  $('c4re').hidden=!w;
 }
 async function c4Move(col){
   var row=c4.row;
@@ -193,19 +174,11 @@ async function c4Rematch(){
   var fresh=await gtClient().from('games').select('*').eq('id',c4.id).maybeSingle();
   var cur=fresh.data||row,cw=gtBaseWin(cur.winner);
   if(!cw){c4.busy=false;c4Apply(cur);return}
-  var raw=cur.winner,tag='|R'+c4.role;
-  if(raw.indexOf(tag)<0)raw+=tag;
-  var both=(raw.indexOf('|RX')>=0&&raw.indexOf('|RO')>=0),r;
-  if(both){
-    var t=cw==='X'?'O':(cw==='O'?'X':'X');
-    r=await gtClient().from('games').update({board:C4_E,turn:t,winner:null,updated_at:new Date().toISOString()}).eq('id',c4.id).select().maybeSingle();
-    c4.busy=false;
-    if(r.data){c4HideOv();c4Apply(r.data)}
-  }else{
-    r=await gtClient().from('games').update({winner:raw,updated_at:new Date().toISOString()}).eq('id',c4.id).select().maybeSingle();
-    c4.busy=false;
-    if(r.data)c4Apply(r.data);
-  }
+  var t=cw==='X'?'O':(cw==='O'?'X':'X'); // empieza quien perdió
+  var r=await gtClient().from('games').update({board:C4_E,turn:t,winner:null,updated_at:new Date().toISOString()}).eq('id',c4.id).eq('winner',cur.winner).select().maybeSingle();
+  c4.busy=false;
+  if(r.data){noteMine(C4_ROOM,r.data);c4HideOv();c4Apply(r.data)}
+  else{var again=await gtClient().from('games').select('*').eq('id',c4.id).maybeSingle();if(again.data)c4Apply(again.data)}
 }
 $('c4diego').onclick=function(){c4Go('X')};
 $('c4yadii').onclick=function(){c4Go('O')};
