@@ -36,6 +36,11 @@ h1,h2{margin:0}
 .lead{margin:6px 0 0;font-size:20px}
 .muted{opacity:.75;font-size:16px}
 
+/* ---------- botón de sonido ---------- */
+.snd{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;z-index:30;width:46px;height:46px;border-radius:50%;border:2px solid var(--line);background:rgba(255,250,246,.92);font-size:20px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(225,29,72,.22);-webkit-tap-highlight-color:transparent}
+.snd.show{display:flex}
+.snd:active{transform:scale(.92)}
+
 /* ---------- el sobre ---------- */
 #hero{min-height:100dvh;padding-top:56px;padding-bottom:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 .env{position:relative;width:min(78vw,300px);aspect-ratio:3/2;border:0;background:none;padding:0;margin:26px auto 12px;cursor:pointer;animation:bob 3s ease-in-out infinite;-webkit-tap-highlight-color:transparent;transition:opacity .6s,transform .6s}
@@ -68,21 +73,25 @@ h1,h2{margin:0}
 .rv{opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s ease;transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
 
-/* ---------- el teléfono ---------- */
-.phone{position:relative;width:min(70vw,250px);aspect-ratio:9/18;margin:22px auto 6px;border-radius:36px;border:8px solid #4a2230;background:#fff3f6;box-shadow:0 26px 50px rgba(107,31,58,.35);overflow:hidden}
-.phone:before{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:34%;height:14px;border-radius:10px;background:#4a2230;z-index:6}
-.mh{position:absolute;top:0;left:0;right:0;padding:26px 8px 6px;text-align:center;font:700 15px/1.1 Georgia,serif;background:linear-gradient(#ffe4ec,#ffe4ecf0);z-index:5}
-.mscroll{position:absolute;top:58px;bottom:44px;left:0;right:0;overflow:hidden}
-.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:6px 8px;animation:mscroll 18s ease-in-out infinite alternate}
-@keyframes mscroll{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(-36%)}}
-.mt{background:#fffaf6;border:1.5px solid var(--line);border-radius:13px;padding:8px 4px;font-size:9px;line-height:1.2;box-shadow:0 2px 6px rgba(225,29,72,.1)}
+/* ---------- el teléfono (oscuro, como la app) ---------- */
+.phone{position:relative;width:min(72vw,260px);aspect-ratio:9/18;margin:22px auto 6px;border-radius:36px;border:8px solid #4a2230;background:#2a1420;box-shadow:0 26px 50px rgba(107,31,58,.35);overflow:hidden;color:#ffe4ec}
+.phone:before{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:34%;height:14px;border-radius:10px;background:#12070c;z-index:6}
+.mh{position:absolute;top:0;left:0;right:0;padding:26px 8px 6px;text-align:center;font:700 14px/1.1 Georgia,serif;background:linear-gradient(#2a1420,#2a1420ee);z-index:5}
+.mh small{display:block;font:600 8px/1.2 'Quicksand',sans-serif;opacity:.7;margin-top:3px}
+.mscroll{position:absolute;top:62px;bottom:44px;left:0;right:0;overflow:hidden}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:6px 8px;animation:mscroll 26s ease-in-out infinite alternate}
+@keyframes mscroll{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(-72%)}}
+.mt{background:#3a2030;border:1.5px solid #5a2f45;border-radius:13px;padding:8px 4px;font-size:9px;line-height:1.2;color:#ffe4ec}
 .mt .e{font-size:24px;display:block;line-height:1.2}
-.mt b{display:block;font-size:10.5px;margin-top:2px}
+.mt b{display:block;font-size:10px;margin-top:2px}
 .mt small{display:block;font-size:7.5px;opacity:.7;font-weight:600}
-.mt.pastel{background:linear-gradient(150deg,#ffe4ee,#ffd3c9 70%,#ffe9b8);border-color:#ffb8cc}
-.mnav{position:absolute;left:0;right:0;bottom:0;height:44px;background:#fffaf6;border-top:1.5px solid var(--line);display:flex;justify-content:space-around;align-items:center;font-size:8px;z-index:5}
-.mnav span{text-align:center;line-height:1.2;opacity:.6}
-.mnav span.on{opacity:1;color:var(--accent)}
+.mt.row{grid-column:1/-1;display:flex;align-items:center;gap:7px;text-align:left;padding:7px 9px}
+.mt.row .e{font-size:18px}
+.mt.row b{margin:0}
+.mt.hot{border-color:#ff7fa6}
+.mnav{position:absolute;left:0;right:0;bottom:0;height:44px;background:#2a1420;border-top:1.5px solid #4a2a3a;display:flex;justify-content:space-around;align-items:center;font-size:8px;z-index:5}
+.mnav span{text-align:center;line-height:1.2;opacity:.65}
+.mnav span.on{opacity:1;color:#ff7fa6}
 .dom{display:inline-block;width:20px;height:34px;border-radius:5px;background:linear-gradient(#6b1f3a,#6b1f3a) center/100% 2px no-repeat,radial-gradient(circle at 30% 20%,#6b1f3a 2.4px,transparent 3px),radial-gradient(circle at 70% 36%,#6b1f3a 2.4px,transparent 3px),radial-gradient(circle at 30% 70%,#6b1f3a 2.4px,transparent 3px),radial-gradient(circle at 70% 82%,#6b1f3a 2.4px,transparent 3px),#fff;border:2px solid #6b1f3a;vertical-align:middle}
 
 /* ---------- tarjetas ---------- */
@@ -96,11 +105,38 @@ h1,h2{margin:0}
 .group{margin-top:30px}
 .group h3{margin:0;font-size:28px;color:var(--accent)}
 
+/* ---------- beeper ---------- */
+.bpm{display:flex;align-items:center;gap:10px;background:#2b1520;border:2px solid #ff7fa6;border-radius:22px;padding:10px;color:#ffe4ec;max-width:400px;margin:20px auto 8px;box-shadow:0 14px 34px rgba(107,31,58,.35);text-align:left}
+.bpm .ic{font-size:30px;background:#1c0d14;border-radius:14px;padding:8px;line-height:1}
+.bpm .tx{flex:1;background:#1c0d14;border-radius:14px;padding:6px 12px;font-size:15px;line-height:1.25}
+.bpm .tx small{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.15em;opacity:.85}
+.bpm .tx small i{font-style:normal;color:#86efac;letter-spacing:.05em}
+.bpm button{font:inherit;font-weight:700;font-size:16px;color:#fff;border:0;border-radius:999px;padding:11px 16px;cursor:pointer;background:linear-gradient(135deg,#fb7185,#ff5c86);box-shadow:0 6px 14px rgba(255,92,134,.45);-webkit-tap-highlight-color:transparent}
+.bpm button:active{transform:scale(.94)}
+.bpm button{position:relative;transition:background .3s,transform .15s}
+.bpm button.sent{background:linear-gradient(135deg,#34d399,#10b981);box-shadow:0 6px 14px rgba(16,185,129,.5)}
+.bpm button.press{animation:press .35s}
+@keyframes press{0%{transform:scale(1)}30%{transform:scale(.82)}65%{transform:scale(1.15)}100%{transform:scale(1)}}
+.ring{position:absolute;inset:0;border-radius:999px;border:3px solid #ff7fa6;pointer-events:none;opacity:0;animation:ring 1s ease-out forwards}
+@keyframes ring{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.2,2.6);opacity:0}}
+.bpm .ic.buzz{animation:buzz .6s linear}
+@keyframes buzz{0%,100%{transform:translate(0,0) rotate(0)}10%{transform:translate(-3px,2px) rotate(-8deg)}20%{transform:translate(3px,-2px) rotate(8deg)}30%{transform:translate(-3px,-2px) rotate(-8deg)}40%{transform:translate(3px,2px) rotate(8deg)}50%{transform:translate(-3px,2px) rotate(-8deg)}60%{transform:translate(3px,-2px) rotate(8deg)}70%{transform:translate(-2px,1px) rotate(-5deg)}80%{transform:translate(2px,-1px) rotate(5deg)}}
+.bpm .ic{box-shadow:0 0 0 0 rgba(255,127,166,0)}
+.bpm .ic.buzz{box-shadow:0 0 18px 4px rgba(255,127,166,.65)}
+.fly{position:fixed;z-index:60;pointer-events:none;font-size:24px;animation:fly 1.3s ease-out forwards}
+@keyframes fly{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.3) rotate(var(--r));opacity:0}}
+.btn,.cta{position:relative;overflow:hidden}
+.btn:after,.cta:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+.p.top{z-index:50;opacity:1}
+.flash{position:fixed;inset:0;z-index:55;pointer-events:none;background:radial-gradient(circle at 50% 70%,rgba(255,255,255,.95),rgba(255,182,208,.75) 45%,rgba(255,182,208,0) 75%);opacity:0;animation:flash .9s ease-out forwards}
+@keyframes flash{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+.shake{animation:shake .7s}
+@keyframes shake{0%,100%{transform:translateX(0)}10%,50%,90%{transform:translateX(-6px) rotate(-1deg)}30%,70%{transform:translateX(6px) rotate(1deg)}}
+.hint{font-size:14px;opacity:.7;margin:4px 0 0}
+
 /* ---------- pasos ---------- */
-.tabs{display:flex;gap:10px;justify-content:center;margin:16px 0}
-.tab{font:inherit;font-weight:700;font-size:17px;border:2px solid var(--line);background:#fffaf6;color:var(--ink);border-radius:999px;padding:9px 22px;cursor:pointer}
-.tab.on{background:linear-gradient(135deg,#fb7185,#e11d48);color:#fff;border-color:transparent;box-shadow:0 6px 14px rgba(225,29,72,.3)}
-.steps{list-style:none;margin:0 auto;padding:0;max-width:420px;text-align:left}
+.steps{list-style:none;margin:16px auto 0;padding:0;max-width:420px;text-align:left}
 .steps li{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px;font-size:17px}
 .steps .n{flex:none;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#fb7185,#e11d48);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
 
@@ -114,6 +150,7 @@ footer{padding:10px 20px 50px;text-align:center;font-size:15px;opacity:.75}
 </head>
 <body>
 <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<button class="snd" id="snd" aria-label="Sonido" title="Música">🔊</button>
 
 <main>
   <!-- 1) EL SOBRE -->
@@ -129,7 +166,7 @@ footer{padding:10px 20px 50px;text-align:center;font-size:15px;opacity:.75}
       <div class="flap"></div>
       <div class="seal">💗</div>
     </button>
-    <small id="tap">Toca el sobre ✨</small>
+    <small id="tap">Toca el sobre ✨<br>y sube el volumen 🎶</small>
 
     <div class="card" id="letter">
       <div class="se">🌸</div>
@@ -147,7 +184,7 @@ footer{padding:10px 20px 50px;text-align:center;font-size:15px;opacity:.75}
       <h2 class="script h2 rv" style="--d:.1s">Nuestro rinconcito 🌸</h2>
       <p class="rv" style="--d:.2s">Un lugarcito para jugar, reírnos y ser nosotros.</p>
       <div class="phone rv" style="--d:.3s" aria-hidden="true">
-        <div class="mh">Nuestro rinconcito 🌸</div>
+        <div class="mh">Nuestro rinconcito 🌸<small id="mhsub"></small></div>
         <div class="mscroll"><div class="mgrid" id="mgrid"></div></div>
         <div class="mnav"><span class="on">🌸<br>Juegos</span><span>🔔<br>Avisos</span></div>
       </div>
@@ -158,18 +195,24 @@ footer{padding:10px 20px 50px;text-align:center;font-size:15px;opacity:.75}
       <p class="muted rv" style="--d:.1s">Todo con flores, música y mucho cariño 🎶</p>
 
       <div class="group">
-        <h3 class="script rv">Para jugar tú sola 🌷</h3>
+        <h3 class="script rv">Cuando estés aburrida o estresada 🌷</h3>
+        <p class="muted rv">Para que tengas con qué entretenerte, respirar un ratito y relajarte 🫶</p>
         <div class="grid" id="solo"></div>
       </div>
 
       <div class="group">
-        <h3 class="script rv">Para jugar conmigo 💕</h3>
+        <h3 class="script rv">Para jugar juntos 💕</h3>
         <p class="muted rv">Cada quien desde su teléfono, por turnos.<br>La app te avisa cuando me toca o te toca 🔔</p>
         <div class="grid" id="duo"></div>
       </div>
 
       <div class="group">
         <div class="grid">
+          <div class="gc wide rv">
+            <span class="e">🏆</span>
+            <b>Récords</b>
+            <small>Aquí se guarda quién va ganando:<br>{de} vs {para} 😏</small>
+          </div>
           <div class="gc wide rv">
             <span class="e">🔐</span>
             <b>Y hay un cajoncito secreto…</b>
@@ -179,23 +222,51 @@ footer{padding:10px 20px 50px;text-align:center;font-size:15px;opacity:.75}
       </div>
     </section>
 
-    <section id="guardar">
-      <h2 class="script h2 rv">Guárdala en tu teléfono</h2>
-      <p class="muted rv" style="--d:.1s">Así queda como una app más, con su iconito 🌸</p>
-      <div class="tabs rv" style="--d:.15s">
-        <button class="tab on" data-t="ios">🍎 iPhone</button>
-        <button class="tab" data-t="and">🤖 Android</button>
+    <section id="beeper">
+      <p class="kicker rv">Para sentirnos cerca</p>
+      <h2 class="script h2 rv" style="--d:.1s">El Beeper 📟</h2>
+      <p class="rv" style="--d:.2s">Como esos bíperes de antes, pero para nosotros.</p>
+
+      <div class="bpm rv" id="bpm" style="--d:.25s">
+        <div class="ic">📟</div>
+        <div class="tx"><small><span>BEEPER</span><i>📡 EN VIVO</i></small><b id="bptxt">Haz vibrar su tel ✨</b></div>
+        <button id="bpbtn">Tocar ↗</button>
       </div>
-      <ol class="steps" id="st-ios">
-        <li class="rv"><span class="n">1</span><span>Abre tu regalo en <b>Safari</b>.</span></li>
-        <li class="rv" style="--d:.1s"><span class="n">2</span><span>Toca el botón <b>Compartir</b> (el cuadradito con la flecha ⬆️).</span></li>
-        <li class="rv" style="--d:.2s"><span class="n">3</span><span>Elige <b>“Añadir a pantalla de inicio”</b> y listo 💗</span></li>
+      <p class="hint rv" style="--d:.3s">¡Pruébalo! Toca el botón 👆</p>
+
+      <ol class="steps">
+        <li class="rv"><span class="n">1</span><span>En la pantalla principal toca <b>“Tocar”</b> en el Beeper.</span></li>
+        <li class="rv" style="--d:.1s"><span class="n">2</span><span>A {de} le <b>vibra el teléfono</b> y le llega un aviso 📲</span></li>
+        <li class="rv" style="--d:.2s"><span class="n">3</span><span>Sin decir nada, ya sabe que <b>estás pensando en él</b> 💗 Y cuando yo te lo mande, te vibra a ti.</span></li>
       </ol>
-      <ol class="steps" id="st-and" hidden>
-        <li class="rv"><span class="n">1</span><span>Abre tu regalo en <b>Chrome</b>.</span></li>
-        <li class="rv" style="--d:.1s"><span class="n">2</span><span>Toca los <b>tres puntitos ⋮</b> de arriba a la derecha.</span></li>
-        <li class="rv" style="--d:.2s"><span class="n">3</span><span>Elige <b>“Instalar app”</b> o <b>“Añadir a pantalla de inicio”</b> 💗</span></li>
-      </ol>
+    </section>
+
+    <section id="cerca">
+      <h2 class="script h2 rv">Chat y avisos 💬🔔</h2>
+      <p class="muted rv" style="--d:.1s">Para que nunca nos perdamos de nada</p>
+      <div class="grid">
+        <div class="gc rv">
+          <span class="e">💬</span>
+          <b>Chat en pareja</b>
+          <small>Un chat chiquito solo para los dos. Habla conmigo o elige un juego 💌</small>
+        </div>
+        <div class="gc rv" style="--d:.1s">
+          <span class="e">🔔</span>
+          <b>Avisos</b>
+          <small>Te avisa cuando es tu turno, cuando te mando un beeper o un mensaje</small>
+        </div>
+        <div class="gc rv">
+          <span class="e">🟢</span>
+          <b>¿Quién está?</b>
+          <small>Arriba verás si estoy <b>online</b> u <b>offline</b> en este momento</small>
+        </div>
+        <div class="gc rv" style="--d:.1s">
+          <span class="e">🎵</span>
+          <b>Música</b>
+          <small>El botoncito de arriba a la derecha pone o quita la música 🎶</small>
+        </div>
+      </div>
+      <p class="muted rv" style="margin-top:18px">💡 Acepta los permisos de <b>notificaciones</b> cuando la app te los pida, para que te lleguen mis avisos.</p>
     </section>
 
     <section id="final">
@@ -216,8 +287,8 @@ footer{padding:10px 20px 50px;text-align:center;font-size:15px;opacity:.75}
   var REGALO={
     para:'Yadii',            // quien recibe el regalo
     de:'Diego',              // quien lo regala
-    app:'NuestroRinconcito.apk',        // a dónde lleva el botón (la app). Si la app está en otra dirección, ponla aquí.
-    carta:[                  // la carta, línea por línea (aparecen poco a poco)
+    app:'NuestroRinconcito.apk',
+    carta:[
       'Hola, {para} 🌸',
       'Hace tiempo quería regalarte algo que fuera solo tuyo…',
       'algo que te hiciera sonreír cada vez que lo abrieras.',
@@ -225,7 +296,6 @@ footer{padding:10px 20px 50px;text-align:center;font-size:15px;opacity:.75}
       'Cada detalle lo pensé en ti 💗'
     ]
   };
-  var D='{de}',P='{para}';
   var JUEGOS_SOLO=[
     {e:'🧩',n:'Rompecabezas',d:'Con tu foto'},
     {e:'🌷',n:'Memorama',d:'Todas las veces'},
@@ -236,10 +306,17 @@ footer{padding:10px 20px 50px;text-align:center;font-size:15px;opacity:.75}
     {e:'🦋',n:'Mariposa',d:'Vuela entre las flores'}
   ];
   var JUEGOS_DUO=[
-    {e:'⭕',n:'Gato',d:'Tres en línea'},
+    {e:'⭕',n:'Gato en línea',d:'Tres en línea'},
     {e:'🔴',n:'Conecta 4',d:'Junta cuatro flores'},
     {e:'🚢',n:'Batalla naval',d:'Hunde mi flota'},
-    {e:'dom',n:'Dominó',d:'Con emojis para decirnos cosas'}
+    {e:'dom',n:'Dominó',d:'Con emojis para decirnos cosas'},
+    {e:'🃏',n:'Memorama VS',d:'Quién junta más parejas'},
+    {e:'🦋',n:'Mariposa VS',d:'Una carrera entre flores'},
+    {e:'🐹',n:'Guacamole VS',d:'Atrápalo antes que yo'},
+    {e:'🎴',n:'UNO VS',d:'Cartas, colores y +2'},
+    {e:'🎨',n:'Dibuja y Adivina',d:'Dibujo yo, adivinas tú'},
+    {e:'📝',n:'¡Basta! VS',d:'Palabras rápidas'},
+    {e:'🏒',n:'Hockey VS',d:'{de} vs {para} 💕'}
   ];
   // ===========================================================
 
@@ -248,9 +325,16 @@ footer{padding:10px 20px 50px;text-align:center;font-size:15px;opacity:.75}
   function rnd(a,b){return a+Math.random()*(b-a)}
   function icon(e){return e==='dom'?'<span class="dom"></span>':e}
 
+  // textos con nombres
+  document.querySelectorAll('#rest small, #rest b, #rest p, #rest li span').forEach(function(el){
+    if(el.children.length===0&&el.textContent.indexOf('{')>-1)el.textContent=t(el.textContent);
+    else if(el.innerHTML.indexOf('{')>-1)el.innerHTML=t(el.innerHTML);
+  });
+
   $('para').textContent=REGALO.para;
   $('cta').href=REGALO.app;
   $('foot').textContent='Hecho con cariño por '+REGALO.de+' 🌸';
+  $('mhsub').textContent='Elige un juego';
   document.title='Tengo un regalo para ti, '+REGALO.para+' 🎁';
 
   // tarjetas
@@ -258,19 +342,27 @@ footer{padding:10px 20px 50px;text-align:center;font-size:15px;opacity:.75}
     list.forEach(function(g,i){
       var c=document.createElement('div');c.className='gc rv';c.style.setProperty('--d',(i%2)*.1+'s');
       c.innerHTML='<span class="e">'+icon(g.e)+'</span><b></b><small></small>';
-      c.querySelector('b').textContent=g.n;c.querySelector('small').textContent=g.d;
+      c.querySelector('b').textContent=g.n;c.querySelector('small').textContent=t(g.d);
       box.appendChild(c);
     });
   }
   cards(JUEGOS_SOLO,$('solo'));cards(JUEGOS_DUO,$('duo'));
 
   // menú de mentiritas dentro del teléfono
-  var mini=[{e:'💌',n:'Una sorpresa',d:'Hecha con cariño 💗',p:1}].concat(JUEGOS_SOLO,JUEGOS_DUO);
-  mini.forEach(function(g){
-    var m=document.createElement('div');m.className='mt'+(g.p?' pastel':'');
+  var mg=$('mgrid');
+  function row(e,n,d,hot){
+    var m=document.createElement('div');m.className='mt row'+(hot?' hot':'');
+    m.innerHTML='<span class="e">'+e+'</span><div><b></b><small></small></div>';
+    m.querySelector('b').textContent=n;m.querySelector('small').textContent=d;mg.appendChild(m);
+  }
+  row('🏆','Récords',REGALO.de+' vs '+REGALO.para);
+  row('📟','BEEPER · EN VIVO','Haz vibrar su tel ✨',1);
+  row('💬','Chat en pareja','Habla con '+REGALO.de+' 💬');
+  JUEGOS_SOLO.concat(JUEGOS_DUO).forEach(function(g){
+    var m=document.createElement('div');m.className='mt';
     m.innerHTML='<span class="e">'+icon(g.e)+'</span><b></b><small></small>';
-    m.querySelector('b').textContent=g.n;m.querySelector('small').textContent=g.d;
-    $('mgrid').appendChild(m);
+    m.querySelector('b').textContent=g.n;m.querySelector('small').textContent=t(g.d);
+    mg.appendChild(m);
   });
 
   // pétalos
@@ -283,11 +375,106 @@ footer{padding:10px 20px 50px;text-align:center;font-size:15px;opacity:.75}
     document.body.appendChild(p);setTimeout(function(){p.remove()},13500);
   },700);
 
+  // ================= 🎶 MÚSICA Y SONIDOS (sin archivos) =================
+  var AC=null,master=null,musicGain=null,muted=false,lastPop=0;
+  var SCALE=[72,74,76,79,81,84,86];
+  var ARP=[[60,64,67,72,67,64,67,64],[57,60,64,69,64,60,64,60],[53,57,60,65,60,57,60,57],[55,59,62,67,62,59,62,59]];
+  var MEL=[[79,0,0,76,0,79,0,0],[81,0,0,79,0,76,0,0],[77,0,0,81,0,79,0,0],[79,0,74,0,71,0,0,0]];
+  var BASS=[48,45,41,43];
+  function mf(m){return 440*Math.pow(2,(m-69)/12)}
+  function bell(m,when,vol,dest,dur){
+    [[1,1],[2,.3],[3.01,.08]].forEach(function(h){
+      var o=AC.createOscillator(),g=AC.createGain();
+      o.type='sine';o.frequency.value=mf(m)*h[0];
+      g.gain.setValueAtTime(0,when);
+      g.gain.linearRampToValueAtTime(vol*h[1],when+.008);
+      g.gain.exponentialRampToValueAtTime(.0001,when+dur);
+      o.connect(g);g.connect(dest);o.start(when);o.stop(when+dur+.05);
+    });
+  }
+  function pad(m,when,dur){
+    var o=AC.createOscillator(),g=AC.createGain();
+    o.type='triangle';o.frequency.value=mf(m);
+    g.gain.setValueAtTime(0,when);
+    g.gain.linearRampToValueAtTime(.07,when+.8);
+    g.gain.linearRampToValueAtTime(0,when+dur);
+    o.connect(g);g.connect(musicGain);o.start(when);o.stop(when+dur+.05);
+  }
+  function startMusic(){
+    var next=AC.currentTime+.3,idx=0,step=.4;
+    setInterval(function(){
+      if(!AC||AC.state!=='running')return;
+      if(next<AC.currentTime)next=AC.currentTime+.05;
+      while(next<AC.currentTime+.6){
+        var s=idx%8,bar=Math.floor(idx/8)%4;
+        bell(ARP[bar][s],next,.07,musicGain,1.6);
+        if(MEL[bar][s])bell(MEL[bar][s],next,.1,musicGain,2.2);
+        if(s===0)pad(BASS[bar],next,3.2);
+        next+=step;idx++;
+      }
+    },120);
+  }
+  function initAudio(){
+    if(AC){if(AC.state==='suspended')AC.resume();return}
+    try{
+      var C=window.AudioContext||window.webkitAudioContext;
+      AC=new C();
+      master=AC.createGain();master.gain.value=muted?0:1;master.connect(AC.destination);
+      musicGain=AC.createGain();
+      musicGain.gain.setValueAtTime(0,AC.currentTime);
+      musicGain.gain.linearRampToValueAtTime(.55,AC.currentTime+5);
+      musicGain.connect(master);
+      startMusic();
+    }catch(e){AC=null}
+  }
+  function can(){return AC&&!muted&&AC.state==='running'}
+  function chime(i){if(!can())return;bell(SCALE[i%SCALE.length],AC.currentTime,.16,master,1.4)}
+  function sparkle(n){
+    if(!can())return;
+    for(var i=0;i<n;i++)bell(SCALE[(i*2)%SCALE.length]+(i>3?0:0),AC.currentTime+i*.09,.14,master,.9);
+  }
+  function pop(){
+    var now=Date.now();if(now-lastPop<260||!can())return;lastPop=now;
+    bell(SCALE[Math.floor(Math.random()*SCALE.length)],AC.currentTime,.09,master,.5);
+  }
+  function whoosh(){
+    if(!can())return;
+    var len=AC.sampleRate*.7,buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);
+    for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+    var s=AC.createBufferSource();s.buffer=buf;
+    var f=AC.createBiquadFilter();f.type='bandpass';f.Q.value=1.2;
+    f.frequency.setValueAtTime(400,AC.currentTime);f.frequency.exponentialRampToValueAtTime(3000,AC.currentTime+.6);
+    var g=AC.createGain();g.gain.value=.12;
+    s.connect(f);f.connect(g);g.connect(master);s.start();
+  }
+  function beep(){
+    if(!can())return;
+    [0,.2].forEach(function(dl){
+      var o=AC.createOscillator(),g=AC.createGain(),t0=AC.currentTime+dl;
+      o.type='square';o.frequency.value=1800;
+      g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.06,t0+.01);g.gain.setValueAtTime(.06,t0+.12);g.gain.linearRampToValueAtTime(0,t0+.14);
+      o.connect(g);g.connect(master);o.start(t0);o.stop(t0+.16);
+    });
+  }
+  document.addEventListener('visibilitychange',function(){
+    if(!AC)return;
+    if(document.hidden)AC.suspend();else if(!muted)AC.resume();
+  });
+  $('snd').onclick=function(){
+    muted=!muted;
+    $('snd').textContent=muted?'🔇':'🔊';
+    if(master)master.gain.setTargetAtTime(muted?0:1,AC.currentTime,.1);
+    if(!muted&&AC&&AC.state==='suspended')AC.resume();
+  };
+
   // el sobre → la carta
   var opened=false;
   $('env').onclick=function(){
     if(opened)return;opened=true;
+    initAudio();
+    $('snd').classList.add('show');
     try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}
+    setTimeout(function(){whoosh();sparkle(5)},120);
     $('env').classList.add('open');$('tap').style.display='none';
     setTimeout(function(){$('env').classList.add('gone')},1900);
     setTimeout(function(){
@@ -295,10 +482,12 @@ footer{padding:10px 20px 50px;text-align:center;font-size:15px;opacity:.75}
       var L=$('letter'),box=$('lines');
       REGALO.carta.forEach(function(line,i){
         var p=document.createElement('p');p.textContent=t(line);p.style.animationDelay=(0.3+i*1.3)+'s';box.appendChild(p);
+        setTimeout(function(){chime(i)},(0.3+i*1.3)*1000);
       });
       var end=0.3+REGALO.carta.length*1.3;
       $('sign').textContent='— '+REGALO.de;$('sign').style.animationDelay=end+'s';
       $('more').style.animationDelay=(end+1)+'s';
+      setTimeout(function(){sparkle(4)},end*1000);
       L.style.display='block';
     },2400);
   };
@@ -309,24 +498,117 @@ footer{padding:10px 20px 50px;text-align:center;font-size:15px;opacity:.75}
     var els=document.querySelectorAll('.rv');
     if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
     io=new IntersectionObserver(function(es){
-      es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}});
+      es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');pop();io.unobserve(x.target)}});
     },{threshold:.15});
     els.forEach(function(e){io.observe(e)});
   }
+  // ✨ explosión de corazoncitos desde un elemento
+  var EM=['💗','💖','💕','✨','🌸','💘','🌷'];
+  function burst(el,n,min,max){
+    var r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+    for(var i=0;i<n;i++){
+      var f=document.createElement('span');f.className='fly';
+      f.textContent=EM[Math.floor(Math.random()*EM.length)];
+      var a=rnd(-Math.PI*1.05,.05),d=rnd(min,max);
+      f.style.left=cx+'px';f.style.top=cy+'px';
+      f.style.setProperty('--dx',Math.cos(a)*d+'px');
+      f.style.setProperty('--dy',Math.sin(a)*d+'px');
+      f.style.setProperty('--r',rnd(-50,50)+'deg');
+      f.style.animationDelay=rnd(0,.2)+'s';
+      document.body.appendChild(f);
+      (function(x){setTimeout(function(){x.remove()},1700)})(f);
+    }
+  }
+  // 🌸 lluvia de pétalos por toda la pantalla
+  function rain(n){
+    for(var i=0;i<n;i++){
+      (function(i){setTimeout(function(){
+        var p=document.createElement('div');p.className='p top';
+        p.textContent=EM[Math.floor(Math.random()*EM.length)];
+        p.style.left=rnd(0,window.innerWidth)+'px';p.style.fontSize=rnd(20,36)+'px';
+        p.style.animationDuration=rnd(2.6,4.6)+'s';
+        document.body.appendChild(p);setTimeout(function(){p.remove()},5000);
+      },i*70)})(i);
+    }
+  }
+  function squish(el){
+    try{el.animate([{transform:'scale(1)'},{transform:'scale(.84)',offset:.3},{transform:'scale(1.14)',offset:.65},{transform:'scale(1)'}],{duration:420,easing:'ease-out'})}catch(e){}
+  }
+
   $('more').onclick=function(){
-    $('rest').hidden=false;document.body.classList.remove('locked');
-    reveal();
-    setTimeout(function(){$('app').scrollIntoView({behavior:'smooth'})},60);
+    var b=$('more');
+    if(b.dataset.go)return;b.dataset.go=1;
+    try{navigator.vibrate&&navigator.vibrate([30,40,30])}catch(e){}
+    squish(b);burst(b,22,80,200);rain(22);
+    var fl=document.createElement('div');fl.className='flash';document.body.appendChild(fl);
+    setTimeout(function(){fl.remove()},1000);
+    sparkle(7);
+    b.textContent='¡Vamos! 💗';
+    setTimeout(function(){
+      $('rest').hidden=false;document.body.classList.remove('locked');
+      reveal();
+      $('app').scrollIntoView({behavior:'smooth'});
+    },800);
   };
 
-  // pestañas iPhone / Android
-  document.querySelectorAll('.tab').forEach(function(b){
-    b.onclick=function(){
-      document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x===b)});
-      $('st-ios').hidden=b.dataset.t!=='ios';$('st-and').hidden=b.dataset.t!=='and';
-      document.querySelectorAll('.steps:not([hidden]) .rv').forEach(function(e){e.classList.add('in')});
-    };
+  // 🎁 botón de descargar
+  $('cta').addEventListener('click',function(){
+    var b=$('cta'),old='Descargar mi regalo 🌸';
+    initAudio();
+    try{navigator.vibrate&&navigator.vibrate([40,50,40,50,120])}catch(e){}
+    squish(b);burst(b,30,90,230);rain(40);
+    sparkle(7);setTimeout(function(){sparkle(5)},500);
+    b.textContent='¡Es tuyo! 💗';
+    setTimeout(function(){b.textContent='Descargando… 🎁'},1200);
+    setTimeout(function(){b.textContent=old},4200);
   });
+
+  // demo del beeper
+  var bpTimer=null;
+  function restart(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
+  $('bpbtn').onclick=function(){
+    initAudio();
+    beep();
+    setTimeout(function(){sparkle(4)},380);
+    try{navigator.vibrate&&navigator.vibrate([200,100,200,100,300])}catch(e){}
+    var btn=$('bpbtn'),box=$('bpm'),ic=box.querySelector('.ic'),txt=$('bptxt');
+
+    // la tarjeta se sacude, el botón se aprieta y el bíper vibra
+    restart(box,'shake');restart(btn,'press');restart(ic,'buzz');
+
+    // ondas de señal 📡
+    [0,160,320].forEach(function(dl){
+      setTimeout(function(){
+        var r=document.createElement('span');r.className='ring';btn.appendChild(r);
+        setTimeout(function(){r.remove()},1050);
+      },dl);
+    });
+
+    // lluvia de corazoncitos desde el botón
+    var rc=btn.getBoundingClientRect(),cx=rc.left+rc.width/2,cy=rc.top+rc.height/2;
+    var em=['💗','💖','💕','✨','🌸','💘'];
+    for(var i=0;i<14;i++){
+      var f=document.createElement('span');f.className='fly';
+      f.textContent=em[Math.floor(Math.random()*em.length)];
+      var a=rnd(-Math.PI,0)+rnd(-.3,.3),d=rnd(70,170);
+      f.style.left=cx+'px';f.style.top=cy+'px';
+      f.style.setProperty('--dx',Math.cos(a)*d+'px');
+      f.style.setProperty('--dy',Math.sin(a)*d+'px');
+      f.style.setProperty('--r',rnd(-40,40)+'deg');
+      f.style.animationDelay=rnd(0,.15)+'s';
+      document.body.appendChild(f);
+      (function(n){setTimeout(function(){n.remove()},1600)})(f);
+    }
+
+    // mensajito de enviado
+    btn.classList.add('sent');btn.textContent='¡Enviado! 💗';
+    txt.textContent='¡Le vibró el tel a '+REGALO.de+'! 📳';
+    clearTimeout(bpTimer);
+    bpTimer=setTimeout(function(){
+      btn.classList.remove('sent');btn.textContent='Tocar ↗';
+      txt.textContent='Haz vibrar su tel ✨';
+    },2400);
+  };
 })();
 </script>
 </body>
