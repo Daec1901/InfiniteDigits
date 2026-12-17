@@ -37,7 +37,7 @@ h1,h2{margin:0}
 .muted{opacity:.75;font-size:16px}
 
 /* ---------- el sobre ---------- */
-#hero{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+#hero{min-height:100dvh;padding-top:56px;padding-bottom:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 .env{position:relative;width:min(78vw,300px);aspect-ratio:3/2;border:0;background:none;padding:0;margin:26px auto 12px;cursor:pointer;animation:bob 3s ease-in-out infinite;-webkit-tap-highlight-color:transparent;transition:opacity .6s,transform .6s}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}
 .env .back{position:absolute;inset:0;border-radius:14px;background:linear-gradient(145deg,#ff9dbc,#ff7fa6);box-shadow:0 20px 44px rgba(225,29,72,.32)}
@@ -112,7 +112,7 @@ footer{padding:10px 20px 50px;text-align:center;font-size:15px;opacity:.75}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
-<body class="locked">
+<body>
 <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
 
 <main>
