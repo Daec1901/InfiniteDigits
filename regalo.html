@@ -5,10 +5,10 @@
 <title>Tengo un regalo para ti 🎁</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#ffe6ef">
+<meta name="theme-color" content="#0f2149">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Tengo un regalo para ti 🎁">
-<meta property="og:description" content="Toca para abrirlo 💌">
+<meta property="og:description" content="Algo bonito te espera en Navidad 🎄">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -19,6 +19,7 @@ body{margin:0;min-height:100vh;color:var(--ink);font:600 18px/1.55 'Quicksand','
   background:radial-gradient(circle at 12% 6%,#fffaf2 0,transparent 38%),radial-gradient(circle at 92% 40%,#ffc9dd 0,transparent 44%),radial-gradient(circle at 10% 85%,#ffe7bd 0,transparent 40%),linear-gradient(170deg,#ffe6ef,#fff1d9);
   background-attachment:fixed;overflow-x:hidden;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
 body.locked{overflow:hidden;height:100vh}
+body.gate-on{overflow:hidden;height:100vh}
 .script{font-family:'Dancing Script','Segoe Script','Brush Script MT',Georgia,cursive;font-weight:700}
 .orb{position:fixed;border-radius:50%;filter:blur(40px);opacity:.5;z-index:0;pointer-events:none;animation:orb 14s ease-in-out infinite}
 .o1{width:240px;height:240px;background:#ffc2d6;left:-70px;top:10%}
@@ -37,9 +38,64 @@ h1,h2{margin:0}
 .muted{opacity:.75;font-size:16px}
 
 /* ---------- botón de sonido ---------- */
-.snd{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;z-index:30;width:46px;height:46px;border-radius:50%;border:2px solid var(--line);background:rgba(255,250,246,.92);font-size:20px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(225,29,72,.22);-webkit-tap-highlight-color:transparent}
+.snd{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;z-index:70;width:46px;height:46px;border-radius:50%;border:2px solid var(--line);background:rgba(255,250,246,.92);font-size:20px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(225,29,72,.22);-webkit-tap-highlight-color:transparent}
 .snd.show{display:flex}
 .snd:active{transform:scale(.92)}
+
+/* =================== 🎄 PANTALLA DE NAVIDAD =================== */
+#gate{position:fixed;inset:0;z-index:40;overflow:hidden;color:#fff;transition:opacity 1.3s ease;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#gate[hidden]{display:none}
+#gate.out{opacity:0;pointer-events:none}
+#gate .sky{position:absolute;inset:0;background:linear-gradient(180deg,#050d26 0%,#0f2149 40%,#274078 72%,#5a6fa8 100%)}
+#gate .aur{position:absolute;left:-20%;right:-20%;top:-10%;height:45%;background:radial-gradient(ellipse at 30% 60%,rgba(80,255,200,.22),transparent 60%),radial-gradient(ellipse at 75% 40%,rgba(255,120,200,.2),transparent 60%);filter:blur(30px);animation:aur 12s ease-in-out infinite alternate}
+@keyframes aur{to{transform:translateX(8%) scaleY(1.25);opacity:.7}}
+#stars{position:absolute;inset:0}
+#stars .st{position:absolute;border-radius:50%;background:#fff;animation:twk 3s ease-in-out infinite}
+@keyframes twk{0%,100%{opacity:.2}50%{opacity:1}}
+#gate .moon{position:absolute;top:calc(env(safe-area-inset-top,0px) + 62px);left:8%;width:50px;height:50px;border-radius:50%;background:#fff6d6;box-shadow:0 0 30px 8px rgba(255,246,214,.4),inset -10px -6px 0 rgba(225,210,150,.55)}
+#snow{position:absolute;inset:0;z-index:5;pointer-events:none}
+.ground{position:absolute;left:0;right:0;bottom:0;height:30%;z-index:1;pointer-events:none}
+.hill{position:absolute;border-radius:50% 50% 0 0/100% 100% 0 0}
+.hill.h2{left:-30%;width:90%;height:82%;bottom:0;background:#b4c8ee}
+.hill.h3{right:-30%;width:90%;height:72%;bottom:0;background:#c6d6f5}
+.hill.h1{left:-10%;width:120%;height:60%;bottom:-6%;background:linear-gradient(#f4f8ff,#dbe8ff);box-shadow:0 -6px 30px rgba(255,255,255,.18)}
+.tree{position:absolute;bottom:34%;height:auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3))}
+.tree .lt{animation:lt 1.6s ease-in-out infinite}
+@keyframes lt{0%,100%{opacity:.25}50%{opacity:1}}
+#actors{position:absolute;inset:0;z-index:3;pointer-events:none}
+.act{position:absolute;left:0;line-height:1;pointer-events:auto;cursor:pointer;user-select:none;-webkit-user-select:none;will-change:transform}
+.act .wd{display:inline-block;position:relative;transform-origin:50% 100%;animation:waddle .7s ease-in-out infinite alternate}
+@keyframes waddle{from{transform:rotate(-8deg) translateY(0)}to{transform:rotate(8deg) translateY(-6%)}}
+.gf{position:absolute;right:-34%;bottom:6%;font-size:.5em;font-style:normal}
+.bub{position:absolute;bottom:108%;left:50%;transform:translateX(-50%);background:#fff;color:#7f1d1d;font:700 13px/1.2 'Quicksand',sans-serif;padding:6px 10px;border-radius:12px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.3);animation:bub 1.9s ease forwards;pointer-events:none}
+@keyframes bub{0%{opacity:0;transform:translateX(-50%) translateY(6px) scale(.8)}12%{opacity:1;transform:translateX(-50%) scale(1)}85%{opacity:1}100%{opacity:0}}
+.trl{position:fixed;z-index:6;pointer-events:none;font-size:16px;animation:trl 1.3s ease-out forwards}
+@keyframes trl{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,calc(-50% + 26px)) scale(.4)}}
+.gwrap{position:relative;z-index:4;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 20px) 16px 140px;pointer-events:none;text-align:center}
+.gcard{pointer-events:auto;width:100%;max-width:410px;background:rgba(8,18,48,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1.5px solid rgba(255,255,255,.25);border-radius:28px;padding:18px 16px 20px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.gcard .kicker{font-size:12px;opacity:.8}
+.lg{position:relative;display:inline-block;font-size:64px;line-height:1;margin:4px 0 0;animation:giftw 4s ease-in-out infinite;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))}
+.lg .lk{position:absolute;right:-14px;bottom:-6px;font-size:28px}
+@keyframes giftw{0%,70%,100%{transform:rotate(0)}74%{transform:rotate(-10deg)}78%{transform:rotate(10deg)}82%{transform:rotate(-8deg)}86%{transform:rotate(8deg)}90%{transform:rotate(0)}}
+.lg.pop{animation:popg 1s ease infinite}
+@keyframes popg{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.25) rotate(8deg)}}
+.gt{font-size:clamp(34px,10vw,44px);line-height:1.1;color:#ffd6e0;text-shadow:0 3px 16px rgba(255,120,160,.6);margin:6px 0 2px}
+.gsub{margin:0;font-size:17px;opacity:.95;min-height:2.6em}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 8px}
+.cb{background:rgba(255,255,255,.13);border:1.5px solid rgba(255,255,255,.28);border-radius:16px;padding:10px 2px 8px}
+.cn{display:block;font:700 30px/1 'Quicksand',sans-serif;font-variant-numeric:tabular-nums}
+.cl{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-top:5px}
+.cb.sec{background:rgba(251,113,133,.3);border-color:rgba(251,113,133,.65)}
+.cn.tick{animation:tickp .4s}
+@keyframes tickp{0%{transform:scale(1.28);color:#ffd1dc}100%{transform:scale(1)}}
+.gnote{margin:2px 0 0;font-size:14px;opacity:.85}
+.gbtn{display:inline-block;font:700 17px/1.2 'Quicksand',sans-serif;color:#fff;text-decoration:none;border:0;border-radius:999px;padding:13px 22px;margin-top:12px;cursor:pointer;background:linear-gradient(135deg,#ef4444,#b91c1c);box-shadow:0 8px 20px rgba(185,28,28,.5),inset 0 0 0 2px rgba(255,255,255,.25);-webkit-tap-highlight-color:transparent}
+.gbtn:active{transform:scale(.96)}
+.gbtn[hidden]{display:none}
+.glink{display:block;margin:8px auto 0;background:none;border:0;color:#cfe0ff;text-decoration:underline;font:600 14px 'Quicksand',sans-serif;cursor:pointer}
+.ghint{margin:12px 0 0;font-size:13px;opacity:.85;text-shadow:0 2px 8px rgba(0,0,0,.6);max-width:330px}
+#gate.done .cd,#gate.done #gcal,#gate.done .glink,#gate.done #glock,#gate.done .gnote{display:none}
+#gate.done #gopen{animation:pulse 1.8s ease-in-out infinite}
 
 /* ---------- el sobre ---------- */
 #hero{min-height:100dvh;padding-top:56px;padding-bottom:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
@@ -55,7 +111,7 @@ h1,h2{margin:0}
 .env.open .paper{transform:translateY(-62%)}
 .env.open .seal{opacity:0}
 .env.gone{opacity:0;transform:scale(.6);pointer-events:none}
-#tap{font-size:15px;opacity:.75;animation:blink 2s ease-in-out infinite}
+#tap{font-size:15px;opacity:.75;animation:blink 2s ease-in-out infinite;text-align:center}
 @keyframes blink{50%{opacity:.25}}
 
 /* ---------- la carta ---------- */
@@ -121,16 +177,9 @@ h1,h2{margin:0}
 @keyframes ring{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.2,2.6);opacity:0}}
 .bpm .ic.buzz{animation:buzz .6s linear}
 @keyframes buzz{0%,100%{transform:translate(0,0) rotate(0)}10%{transform:translate(-3px,2px) rotate(-8deg)}20%{transform:translate(3px,-2px) rotate(8deg)}30%{transform:translate(-3px,-2px) rotate(-8deg)}40%{transform:translate(3px,2px) rotate(8deg)}50%{transform:translate(-3px,2px) rotate(-8deg)}60%{transform:translate(3px,-2px) rotate(8deg)}70%{transform:translate(-2px,1px) rotate(-5deg)}80%{transform:translate(2px,-1px) rotate(5deg)}}
-.bpm .ic{box-shadow:0 0 0 0 rgba(255,127,166,0)}
 .bpm .ic.buzz{box-shadow:0 0 18px 4px rgba(255,127,166,.65)}
 .fly{position:fixed;z-index:60;pointer-events:none;font-size:24px;animation:fly 1.3s ease-out forwards}
 @keyframes fly{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.3) rotate(var(--r));opacity:0}}
-.btn,.cta{position:relative;overflow:hidden}
-.btn:after,.cta:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
-@keyframes shine{0%,55%{left:-60%}100%{left:130%}}
-.p.top{z-index:50;opacity:1}
-.flash{position:fixed;inset:0;z-index:55;pointer-events:none;background:radial-gradient(circle at 50% 70%,rgba(255,255,255,.95),rgba(255,182,208,.75) 45%,rgba(255,182,208,0) 75%);opacity:0;animation:flash .9s ease-out forwards}
-@keyframes flash{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
 .shake{animation:shake .7s}
 @keyframes shake{0%,100%{transform:translateX(0)}10%,50%,90%{transform:translateX(-6px) rotate(-1deg)}30%,70%{transform:translateX(6px) rotate(1deg)}}
 .hint{font-size:14px;opacity:.7;margin:4px 0 0}
@@ -145,6 +194,12 @@ h1,h2{margin:0}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 .cta:active{transform:scale(.96)}
 footer{padding:10px 20px 50px;text-align:center;font-size:15px;opacity:.75}
+.btn,.cta{position:relative;overflow:hidden}
+.btn:after,.cta:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+.p.top{z-index:50;opacity:1}
+.flash{position:fixed;inset:0;z-index:55;pointer-events:none;background:radial-gradient(circle at 50% 70%,rgba(255,255,255,.95),rgba(255,182,208,.75) 45%,rgba(255,182,208,0) 75%);opacity:0;animation:flash .9s ease-out forwards}
+@keyframes flash{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -152,7 +207,41 @@ footer{padding:10px 20px 50px;text-align:center;font-size:15px;opacity:.75}
 <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
 <button class="snd" id="snd" aria-label="Sonido" title="Música">🔊</button>
 
-<main>
+<!-- =================== 🎄 PANTALLA DE NAVIDAD =================== -->
+<div id="gate" hidden>
+  <div class="sky"></div>
+  <div class="aur"></div>
+  <div id="stars"></div>
+  <div class="moon"></div>
+  <div class="ground">
+    <div class="hill h2"></div><div class="hill h3"></div><div class="hill h1"></div>
+    <div id="trees"></div>
+  </div>
+  <div id="actors"></div>
+  <canvas id="snow"></canvas>
+
+  <div class="gwrap">
+    <div class="gcard">
+      <p class="kicker">Para ti, <span id="gpara"></span></p>
+      <div class="lg" id="lg"><span id="ggift">🎁</span><span class="lk" id="glock">🔒</span></div>
+      <h2 class="script gt" id="gtitle">Todavía no es tiempo 🤫</h2>
+      <p class="gsub" id="gsub">Falta tanto para Navidad…</p>
+      <div class="cd" id="cd">
+        <div class="cb"><span class="cn" id="cd-d">00</span><span class="cl">Días</span></div>
+        <div class="cb"><span class="cn" id="cd-h">00</span><span class="cl">Horas</span></div>
+        <div class="cb"><span class="cn" id="cd-m">00</span><span class="cl">Min</span></div>
+        <div class="cb sec"><span class="cn" id="cd-s">00</span><span class="cl">Seg</span></div>
+      </div>
+      <p class="gnote" id="gnote"></p>
+      <a class="gbtn" id="gcal" target="_blank" rel="noopener">📅 Avísame en mi calendario</a>
+      <button class="glink" id="gics">o descarga el recordatorio (.ics)</button>
+      <button class="gbtn" id="gopen" hidden>Abrir mi regalo 💌</button>
+    </div>
+    <p class="ghint" id="ghint">Toca la pantalla para escuchar música 🎶 y juega con los muñequitos ⛄</p>
+  </div>
+</div>
+
+<main id="wrap" hidden>
   <!-- 1) EL SOBRE -->
   <section id="hero">
     <p class="kicker">Para ti</p>
@@ -288,6 +377,7 @@ footer{padding:10px 20px 50px;text-align:center;font-size:15px;opacity:.75}
     para:'Yadii',            // quien recibe el regalo
     de:'Diego',              // quien lo regala
     app:'NuestroRinconcito.apk',
+    abre:[2026,12,25,0,0],   // cuándo se abre: año, mes, día, hora (0-23), minutos → 25 dic a las 12:00 a.m.
     carta:[
       'Hola, {para} 🌸',
       'Hace tiempo quería regalarte algo que fuera solo tuyo…',
@@ -323,7 +413,18 @@ footer{padding:10px 20px 50px;text-align:center;font-size:15px;opacity:.75}
   var $=function(i){return document.getElementById(i)};
   function t(s){return s.split('{para}').join(REGALO.para).split('{de}').join(REGALO.de)}
   function rnd(a,b){return a+Math.random()*(b-a)}
+  function pad2(n){return (n<10?'0':'')+n}
   function icon(e){return e==='dom'?'<span class="dom"></span>':e}
+  var EM=['💗','💖','💕','✨','🌸','💘','🌷'];
+  var XM=['❄️','✨','⭐','🎁','💗','🎄'];
+
+  // ---- ¿se muestra la pantalla de Navidad? ----
+  var qs=new URLSearchParams(location.search);
+  var target=new Date(REGALO.abre[0],REGALO.abre[1]-1,REGALO.abre[2],REGALO.abre[3],REGALO.abre[4],0);
+  if(qs.get('test'))target=new Date(Date.now()+Math.max(3,parseInt(qs.get('test'),10)||15)*1000);
+  var showGate=qs.has('test')||(!qs.has('ya')&&Date.now()<target.getTime());
+  var gateOn=false;
+  var mode=showGate?'xmas':'love';
 
   // textos con nombres
   document.querySelectorAll('#rest small, #rest b, #rest p, #rest li span').forEach(function(el){
@@ -332,6 +433,7 @@ footer{padding:10px 20px 50px;text-align:center;font-size:15px;opacity:.75}
   });
 
   $('para').textContent=REGALO.para;
+  $('gpara').textContent=REGALO.para;
   $('cta').href=REGALO.app;
   $('foot').textContent='Hecho con cariño por '+REGALO.de+' 🌸';
   $('mhsub').textContent='Elige un juego';
@@ -365,10 +467,10 @@ footer{padding:10px 20px 50px;text-align:center;font-size:15px;opacity:.75}
     mg.appendChild(m);
   });
 
-  // pétalos
+  // pétalos (solo cuando ya se abrió el regalo)
   var petals=['🌸','🌷','🌺','💮','🌼','💗'];
   setInterval(function(){
-    if(document.hidden)return;
+    if(document.hidden||gateOn)return;
     var p=document.createElement('div');p.className='p';
     p.textContent=petals[Math.floor(Math.random()*petals.length)];
     p.style.left=rnd(0,window.innerWidth)+'px';p.style.fontSize=rnd(18,32)+'px';p.style.animationDuration=rnd(8,13)+'s';
@@ -376,11 +478,21 @@ footer{padding:10px 20px 50px;text-align:center;font-size:15px;opacity:.75}
   },700);
 
   // ================= 🎶 MÚSICA Y SONIDOS (sin archivos) =================
-  var AC=null,master=null,musicGain=null,muted=false,lastPop=0;
+  var AC=null,master=null,G={},muted=false,lastPop=0,noiseBuf=null;
   var SCALE=[72,74,76,79,81,84,86];
+  // canción de cuna (cuando se abre el regalo)
   var ARP=[[60,64,67,72,67,64,67,64],[57,60,64,69,64,60,64,60],[53,57,60,65,60,57,60,57],[55,59,62,67,62,59,62,59]];
   var MEL=[[79,0,0,76,0,79,0,0],[81,0,0,79,0,76,0,0],[77,0,0,81,0,79,0,0],[79,0,74,0,71,0,0,0]];
   var BASS=[48,45,41,43];
+  // Navidad: "Jingle Bells" (dominio público) en cajita de música con cascabeles
+  var JB=[[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1.5],[74,.5],[76,4],
+          [77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[76,1],[74,1],[74,1],[76,1],[74,2],[79,2]];
+  var JM=[],JD=[];
+  (function(){var pos=0;JB.forEach(function(n){JM[pos*2]=n[0];JD[pos*2]=n[1]*.58;pos+=n[1]})})();
+  var CHORD=['C','C','C','C','F','F','C','G'];
+  var CH={C:[60,67,64,67],F:[53,60,57,60],G:[55,62,59,62]};
+  var PADN=[48,48,48,48,41,41,48,43];
+
   function mf(m){return 440*Math.pow(2,(m-69)/12)}
   function bell(m,when,vol,dest,dur){
     [[1,1],[2,.3],[3.01,.08]].forEach(function(h){
@@ -392,38 +504,71 @@ footer{padding:10px 20px 50px;text-align:center;font-size:15px;opacity:.75}
       o.connect(g);g.connect(dest);o.start(when);o.stop(when+dur+.05);
     });
   }
-  function pad(m,when,dur){
+  function pad(m,when,dur,dest){
     var o=AC.createOscillator(),g=AC.createGain();
     o.type='triangle';o.frequency.value=mf(m);
     g.gain.setValueAtTime(0,when);
     g.gain.linearRampToValueAtTime(.07,when+.8);
     g.gain.linearRampToValueAtTime(0,when+dur);
-    o.connect(g);g.connect(musicGain);o.start(when);o.stop(when+dur+.05);
+    o.connect(g);g.connect(dest);o.start(when);o.stop(when+dur+.05);
   }
+  function noise(){
+    if(!noiseBuf){
+      var len=AC.sampleRate*.5;noiseBuf=AC.createBuffer(1,len,AC.sampleRate);
+      var d=noiseBuf.getChannelData(0);for(var i=0;i<len;i++)d[i]=Math.random()*2-1;
+    }
+    return noiseBuf;
+  }
+  function shaker(when,vol,dest){
+    var s=AC.createBufferSource();s.buffer=noise();
+    var f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=6500;
+    var g=AC.createGain();
+    g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(vol,when+.005);g.gain.exponentialRampToValueAtTime(.0001,when+.07);
+    s.connect(f);f.connect(g);g.connect(dest);s.start(when);s.stop(when+.1);
+  }
+  function loveStep(idx,when,dest){
+    var s=idx%8,bar=Math.floor(idx/8)%4;
+    bell(ARP[bar][s],when,.07,dest,1.6);
+    if(MEL[bar][s])bell(MEL[bar][s],when,.1,dest,2.2);
+    if(s===0)pad(BASS[bar],when,3.2,dest);
+  }
+  function xmasStep(idx,when,dest){
+    var s=idx%64,bar=Math.floor(s/8),eb=s%8;
+    if(JM[s])bell(JM[s],when,.11,dest,Math.max(1.2,JD[s]+.9));
+    if(eb%2===0)bell(CH[CHORD[bar]][(eb/2)%4],when,.06,dest,1.4);
+    if(eb===0)pad(PADN[bar],when,2.4,dest);
+    shaker(when,eb%2===0?.045:.025,dest);
+  }
+  var TR={xmas:{next:0,idx:0,step:.29,fn:xmasStep},love:{next:0,idx:0,step:.4,fn:loveStep}};
   function startMusic(){
-    var next=AC.currentTime+.3,idx=0,step=.4;
+    TR.xmas.next=TR.love.next=AC.currentTime+.3;
     setInterval(function(){
       if(!AC||AC.state!=='running')return;
-      if(next<AC.currentTime)next=AC.currentTime+.05;
-      while(next<AC.currentTime+.6){
-        var s=idx%8,bar=Math.floor(idx/8)%4;
-        bell(ARP[bar][s],next,.07,musicGain,1.6);
-        if(MEL[bar][s])bell(MEL[bar][s],next,.1,musicGain,2.2);
-        if(s===0)pad(BASS[bar],next,3.2);
-        next+=step;idx++;
-      }
+      ['xmas','love'].forEach(function(k){
+        var T=TR[k];
+        if(k!==mode){T.next=AC.currentTime+.3;return}
+        if(T.next<AC.currentTime)T.next=AC.currentTime+.05;
+        while(T.next<AC.currentTime+.6){T.fn(T.idx,T.next,G[k]);T.next+=T.step;T.idx++}
+      });
     },120);
   }
+  function setMode(m){
+    mode=m;
+    if(!AC)return;
+    var now=AC.currentTime;
+    ['xmas','love'].forEach(function(k){
+      var g=G[k].gain;g.cancelScheduledValues(now);g.setValueAtTime(g.value,now);
+      g.linearRampToValueAtTime(k===m?.55:0,now+(k===m?3:1.6));
+    });
+  }
   function initAudio(){
-    if(AC){if(AC.state==='suspended')AC.resume();return}
+    if(AC){if(AC.state==='suspended'&&!document.hidden&&!muted)AC.resume();return}
     try{
       var C=window.AudioContext||window.webkitAudioContext;
       AC=new C();
       master=AC.createGain();master.gain.value=muted?0:1;master.connect(AC.destination);
-      musicGain=AC.createGain();
-      musicGain.gain.setValueAtTime(0,AC.currentTime);
-      musicGain.gain.linearRampToValueAtTime(.55,AC.currentTime+5);
-      musicGain.connect(master);
+      ['xmas','love'].forEach(function(k){var g=AC.createGain();g.gain.value=0;g.connect(master);G[k]=g});
+      setMode(mode);
       startMusic();
     }catch(e){AC=null}
   }
@@ -431,11 +576,18 @@ footer{padding:10px 20px 50px;text-align:center;font-size:15px;opacity:.75}
   function chime(i){if(!can())return;bell(SCALE[i%SCALE.length],AC.currentTime,.16,master,1.4)}
   function sparkle(n){
     if(!can())return;
-    for(var i=0;i<n;i++)bell(SCALE[(i*2)%SCALE.length]+(i>3?0:0),AC.currentTime+i*.09,.14,master,.9);
+    for(var i=0;i<n;i++)bell(SCALE[(i*2)%SCALE.length],AC.currentTime+i*.09,.14,master,.9);
   }
   function pop(){
     var now=Date.now();if(now-lastPop<260||!can())return;lastPop=now;
     bell(SCALE[Math.floor(Math.random()*SCALE.length)],AC.currentTime,.09,master,.5);
+  }
+  function jingle(){
+    if(!can())return;
+    for(var i=0;i<8;i++){
+      shaker(AC.currentTime+i*.065,.12,master);
+      if(i%2===0)bell(88+(i%3)*2,AC.currentTime+i*.065,.05,master,.5);
+    }
   }
   function whoosh(){
     if(!can())return;
@@ -460,6 +612,13 @@ footer{padding:10px 20px 50px;text-align:center;font-size:15px;opacity:.75}
     if(!AC)return;
     if(document.hidden)AC.suspend();else if(!muted)AC.resume();
   });
+  // el primer toque en cualquier lado activa el sonido
+  var hintDone=false;
+  function firstTap(){
+    initAudio();
+    if(gateOn&&!hintDone&&AC){hintDone=true;$('ghint').textContent='Toca a los muñequitos ⛄ y a los regalitos 🎁'}
+  }
+  ['pointerdown','touchend','keydown'].forEach(function(ev){document.addEventListener(ev,firstTap,{capture:true,passive:true})});
   $('snd').onclick=function(){
     muted=!muted;
     $('snd').textContent=muted?'🔇':'🔊';
@@ -467,11 +626,323 @@ footer{padding:10px 20px 50px;text-align:center;font-size:15px;opacity:.75}
     if(!muted&&AC&&AC.state==='suspended')AC.resume();
   };
 
+  // ---- efectos visuales compartidos ----
+  function flyAt(cx,cy,n,list,min,max){
+    for(var i=0;i<n;i++){
+      var f=document.createElement('span');f.className='fly';
+      f.textContent=list[Math.floor(Math.random()*list.length)];
+      var a=rnd(-Math.PI*1.05,.05),d=rnd(min,max);
+      f.style.left=cx+'px';f.style.top=cy+'px';
+      f.style.setProperty('--dx',Math.cos(a)*d+'px');
+      f.style.setProperty('--dy',Math.sin(a)*d+'px');
+      f.style.setProperty('--r',rnd(-50,50)+'deg');
+      f.style.animationDelay=rnd(0,.2)+'s';
+      document.body.appendChild(f);
+      (function(x){setTimeout(function(){x.remove()},1700)})(f);
+    }
+  }
+  function burst(el,n,min,max){
+    var r=el.getBoundingClientRect();flyAt(r.left+r.width/2,r.top+r.height/2,n,EM,min,max);
+  }
+  function rain(n,list){
+    list=list||EM;
+    for(var i=0;i<n;i++){
+      (function(i){setTimeout(function(){
+        var p=document.createElement('div');p.className='p top';
+        p.textContent=list[Math.floor(Math.random()*list.length)];
+        p.style.left=rnd(0,window.innerWidth)+'px';p.style.fontSize=rnd(20,36)+'px';
+        p.style.animationDuration=rnd(2.6,4.6)+'s';
+        document.body.appendChild(p);setTimeout(function(){p.remove()},5000);
+      },i*70)})(i);
+    }
+  }
+  function squish(el){
+    try{el.animate([{transform:'scale(1)'},{transform:'scale(.84)',offset:.3},{transform:'scale(1.14)',offset:.65},{transform:'scale(1)'}],{duration:420,easing:'ease-out'})}catch(e){}
+  }
+  function restart(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
+
+  // ================= 🎄 PANTALLA DE NAVIDAD =================
+  var gateTimers=[],snowRaf=null,walkers=0,gifts=0,cdTimer=null,done=false;
+  var actors=$('actors');
+
+  function mkStars(){
+    var box=$('stars');
+    for(var i=0;i<70;i++){
+      var s=document.createElement('span');s.className='st';
+      var z=rnd(1,3);
+      s.style.cssText='left:'+rnd(0,100)+'%;top:'+rnd(0,55)+'%;width:'+z+'px;height:'+z+'px;animation-delay:'+rnd(0,3)+'s;animation-duration:'+rnd(2,4.5)+'s';
+      box.appendChild(s);
+    }
+  }
+  function treeSVG(){
+    var L=[[50,38],[40,62],[62,68],[27,88],[52,96],[76,100],[19,120],[44,122],[68,124],[85,126]];
+    var C=['#ff4d6d','#ffd23f','#7dd3fc','#ff9ee0'];
+    var h='<svg viewBox="0 0 100 152" xmlns="http://www.w3.org/2000/svg">'+
+      '<polygon points="50,10 80,56 20,56" fill="#166534"/><polygon points="50,32 88,96 12,96" fill="#15803d"/><polygon points="50,62 95,136 5,136" fill="#166534"/>'+
+      '<rect x="44" y="136" width="12" height="16" fill="#5b3a1e"/><text x="50" y="16" font-size="20" text-anchor="middle">⭐</text>';
+    L.forEach(function(p,i){h+='<circle class="lt" cx="'+p[0]+'" cy="'+p[1]+'" r="3.4" fill="'+C[i%4]+'" style="animation-delay:'+(i*.27)+'s"/>'});
+    return h+'</svg>';
+  }
+  function mkTrees(){
+    var spec=[[1,78,'left'],[16,52,'left'],[2,104,'right'],[24,56,'right']];
+    spec.forEach(function(s){
+      var d=document.createElement('div');d.className='tree';
+      d.style.width=s[1]+'px';d.style.bottom=(s[1]>70?'38%':'43%');
+      d.style[s[2]]=s[0]+'%';
+      d.innerHTML=treeSVG();$('trees').appendChild(d);
+    });
+  }
+
+  // ❄️ nieve
+  function startSnow(){
+    var cv=$('snow'),cx=cv.getContext('2d'),W=0,H=0,flakes=[],wind=0,lastX=null,last=performance.now();
+    function resize(){
+      var dpr=Math.min(window.devicePixelRatio||1,2);
+      W=window.innerWidth;H=window.innerHeight;
+      cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';cx.setTransform(dpr,0,0,dpr,0,0);
+      var n=Math.max(70,Math.min(170,Math.round(W*H/9000)));
+      while(flakes.length<n)flakes.push(mk(true));
+      flakes.length=n;
+    }
+    function mk(init){return{x:rnd(0,W),y:init?rnd(0,H):rnd(-20,-4),r:rnd(1,4.2),p:rnd(0,6.28),d:rnd(.6,1.5)}}
+    resize();window.addEventListener('resize',resize);
+    var gate=$('gate');
+    gate.addEventListener('pointermove',function(e){
+      if(lastX!=null)wind=Math.max(-160,Math.min(160,wind+(e.clientX-lastX)*2));
+      lastX=e.clientX;
+    },{passive:true});
+    gate.addEventListener('pointerup',function(){lastX=null},{passive:true});
+    window.__gust=function(v){wind+=v};
+    function loop(ts){
+      var dt=Math.min(.05,(ts-last)/1000);last=ts;
+      cx.clearRect(0,0,W,H);
+      wind*=Math.pow(.35,dt);
+      for(var i=0;i<flakes.length;i++){
+        var f=flakes[i];
+        f.y+=(22+f.r*14)*dt;
+        f.x+=(Math.sin(f.p+ts/1500*f.d)*18+wind*(.4+f.r/4))*dt;
+        if(f.y>H+10){flakes[i]=mk(false);continue}
+        if(f.x<-10)f.x=W+10;else if(f.x>W+10)f.x=-10;
+        cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);
+        cx.fillStyle='rgba(255,255,255,'+(.5+f.r/9)+')';cx.fill();
+      }
+      snowRaf=requestAnimationFrame(loop);
+    }
+    snowRaf=requestAnimationFrame(loop);
+  }
+
+  // ⛄ muñecos de nieve que caminan
+  function bubbleText(){
+    var a=['¡Todavía no! 🤫','Shhh… falta poquito 🎁','No hagas trampa 😏','¡Jo jo jo! 🎅','Ya casi, {para} 💗','Paciencia… ❄️','{de} dice que esperes 😜','¿Ya quieres tu regalo? 🙈'];
+    return t(a[Math.floor(Math.random()*a.length)]);
+  }
+  function tapSnowman(wrap){
+    wrap.addEventListener('pointerdown',function(e){
+      e.stopPropagation();
+      var old=wrap.querySelector('.bub');if(old)old.remove();
+      var b=document.createElement('div');b.className='bub';b.textContent=bubbleText();wrap.appendChild(b);
+      setTimeout(function(){b.remove()},1950);
+      var wd=wrap.querySelector('.wd');
+      try{wd.animate([{transform:'translateY(0)'},{transform:'translateY(-46px) rotate(-12deg)'},{transform:'translateY(0)'}],{duration:480,easing:'ease-out'})}catch(x){}
+      var r=wrap.getBoundingClientRect();flyAt(r.left+r.width/2,r.top,6,['❄️','✨','💗'],40,100);
+      chime(Math.floor(Math.random()*7));
+    });
+  }
+  function walker(x0){
+    var W=window.innerWidth,wrap=document.createElement('div'),fs=Math.round(rnd(36,60)),bot=rnd(2,12),dir=Math.random()<.5?1:-1;
+    wrap.className='act';wrap.style.fontSize=fs+'px';wrap.style.bottom=bot+'%';wrap.style.zIndex=String(20-Math.round(bot));
+    wrap.innerHTML='<span class="wd">⛄'+(Math.random()<.45?'<i class="gf">🎁</i>':'')+'</span>';
+    wrap.querySelector('.wd').style.animationDuration=rnd(.55,.85)+'s';
+    actors.appendChild(wrap);walkers++;
+    var from=dir>0?-100:W+100,to=dir>0?W+100:-100;
+    var start=(x0==null)?from:x0,total=Math.abs(to-from),dist=Math.abs(to-start);
+    var dur=Math.max(2500,rnd(20000,32000)*dist/total);
+    var an=wrap.animate([{transform:'translateX('+start+'px)'},{transform:'translateX('+to+'px)'}],{duration:dur,easing:'linear',fill:'forwards'});
+    an.onfinish=function(){wrap.remove();walkers--};
+    tapSnowman(wrap);
+  }
+  // ⛄ un muñeco que cae del cielo y se pone a caminar
+  function dropSnowman(){
+    var W=window.innerWidth,H=window.innerHeight,x=rnd(40,Math.max(60,W-80)),fs=Math.round(rnd(44,58)),bot=rnd(3,10);
+    var wrap=document.createElement('div');wrap.className='act';wrap.style.fontSize=fs+'px';wrap.style.bottom=bot+'%';wrap.style.zIndex=String(20-Math.round(bot));
+    wrap.style.pointerEvents='none';wrap.innerHTML='<span class="wd" style="animation:none">⛄</span>';
+    actors.appendChild(wrap);
+    var an=wrap.animate([
+      {transform:'translate('+x+'px,'+(-H)+'px) rotate(0deg)',easing:'cubic-bezier(.3,.1,.6,1)'},
+      {transform:'translate('+x+'px,0) rotate(540deg)',offset:.62,easing:'ease-out'},
+      {transform:'translate('+x+'px,-46px) rotate(580deg)',offset:.76,easing:'ease-in'},
+      {transform:'translate('+x+'px,0) rotate(720deg)',offset:.88,easing:'ease-out'},
+      {transform:'translate('+x+'px,-12px) rotate(720deg)',offset:.94,easing:'ease-in'},
+      {transform:'translate('+x+'px,0) rotate(720deg)'}
+    ],{duration:3000,easing:'linear',fill:'forwards'});
+    an.onfinish=function(){
+      wrap.remove();
+      if(can())bell(60,AC.currentTime,.12,master,.6);
+      walker(x);
+    };
+  }
+  // 🎁 regalitos que caen y se quedan un ratito
+  function dropGift(){
+    var W=window.innerWidth,H=window.innerHeight,x=rnd(20,Math.max(40,W-50)),sw=rnd(-60,60),bot=rnd(2,12),rot=rnd(-30,30);
+    var icons=['🎁','🎁','🎁','🧸','🍬','🎀'];
+    var g=document.createElement('div');g.className='act';g.style.fontSize=Math.round(rnd(26,40))+'px';g.style.bottom=bot+'%';g.style.zIndex=String(20-Math.round(bot));
+    g.textContent=icons[Math.floor(Math.random()*icons.length)];
+    actors.appendChild(g);gifts++;
+    var landed=false,gone=false;
+    function bye(){if(gone)return;gone=true;gifts--;
+      try{var f=g.animate([{opacity:1},{opacity:0}],{duration:900,fill:'forwards'});f.onfinish=function(){g.remove()}}catch(e){g.remove()}}
+    var an=g.animate([
+      {transform:'translate('+x+'px,'+(-H)+'px) rotate(0deg)',easing:'cubic-bezier(.3,.1,.6,1)'},
+      {transform:'translate('+(x+sw)+'px,0) rotate('+rot+'deg)',offset:.78,easing:'ease-out'},
+      {transform:'translate('+(x+sw)+'px,-26px) rotate('+(rot*.6)+'deg)',offset:.88,easing:'ease-in'},
+      {transform:'translate('+(x+sw)+'px,0) rotate('+rot+'deg)'}
+    ],{duration:rnd(3800,5800),easing:'linear',fill:'forwards'});
+    an.onfinish=function(){landed=true;setTimeout(bye,3200)};
+    g.addEventListener('pointerdown',function(e){
+      e.stopPropagation();
+      var r=g.getBoundingClientRect();flyAt(r.left+r.width/2,r.top+r.height/2,10,['✨','🎁','💗','⭐'],50,130);
+      sparkle(4);bye();
+    });
+  }
+  // 🛷 Santa cruzando el cielo
+  function sleigh(){
+    var W=window.innerWidth,el=document.createElement('div');
+    el.className='act';el.style.pointerEvents='none';el.style.bottom='auto';el.style.top=rnd(8,24)+'%';el.style.fontSize='32px';el.style.zIndex='30';el.style.whiteSpace='nowrap';
+    el.textContent='🎅🛷🦌🦌';actors.appendChild(el);
+    jingle();
+    var an=el.animate([
+      {transform:'translate(-260px,0)'},
+      {transform:'translate('+(W*.35)+'px,-26px)',offset:.35},
+      {transform:'translate('+(W*.65)+'px,12px)',offset:.7},
+      {transform:'translate('+(W+260)+'px,-18px)'}
+    ],{duration:9500,easing:'linear',fill:'forwards'});
+    var tr=setInterval(function(){
+      var r=el.getBoundingClientRect();
+      var s=document.createElement('span');s.className='trl';s.textContent='✨';
+      s.style.left=(r.left+rnd(0,30))+'px';s.style.top=(r.top+r.height/2+rnd(-6,10))+'px';
+      document.body.appendChild(s);setTimeout(function(){s.remove()},1400);
+    },130);
+    var jg=setInterval(jingle,2600);
+    an.onfinish=function(){clearInterval(tr);clearInterval(jg);el.remove()};
+  }
+
+  // ⏳ cuenta regresiva
+  var MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  function nota(){
+    var h=target.getHours(),m=target.getMinutes(),ap=h<12?'a.m.':'p.m.',h12=h%12===0?12:h%12;
+    return 'Tu regalo se abre el '+target.getDate()+' de '+MESES[target.getMonth()]+' a las '+h12+':'+pad2(m)+' '+ap+' 🎄';
+  }
+  function setNum(id,v){var e=$(id);if(e.textContent!==v){e.textContent=v;return true}return false}
+  var lastSub='';
+  function update(){
+    var ms=target.getTime()-Date.now();
+    if(ms<=0){celebrate();return}
+    var s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sc=s%60;
+    setNum('cd-d',pad2(d));setNum('cd-h',pad2(h));setNum('cd-m',pad2(m));
+    if(setNum('cd-s',pad2(sc))){
+      restart($('cd-s'),'tick');
+      if(s<=10)chime(10-s);
+    }
+    var sub=ms>2*86400000?'Falta tanto para Navidad… 🎄':
+            ms>86400000?'Todavía falta, pero ya se siente la Navidad ✨':
+            ms>3600000?'Hoy es el día… pero aún no es hora 🤭':
+            ms>60000?'¡Ya merito! Quédate por aquí 🥹':'¡Prepárate! 🎆';
+    if(sub!==lastSub){lastSub=sub;$('gsub').textContent=sub}
+  }
+  function celebrate(){
+    if(done)return;done=true;clearInterval(cdTimer);
+    $('gate').classList.add('done');
+    $('gtitle').textContent='¡Feliz Navidad, '+REGALO.para+'! 🎄';
+    $('gsub').textContent='Ya es tiempo… tu regalo se abrió 💗';
+    $('ggift').textContent='🎉';
+    $('lg').classList.add('pop');
+    $('gopen').hidden=false;
+    try{navigator.vibrate&&navigator.vibrate([60,60,60,60,200])}catch(e){}
+    rain(60,EM.concat(XM));
+    flyAt(window.innerWidth/2,window.innerHeight*.35,28,EM.concat(XM),120,320);
+    sparkle(8);setTimeout(function(){sparkle(7);jingle()},600);
+    if(window.__gust)window.__gust(120);
+    setTimeout(sleigh,300);
+  }
+
+  // 📅 calendario
+  function fmtD(d){return d.getFullYear()+pad2(d.getMonth()+1)+pad2(d.getDate())+'T'+pad2(d.getHours())+pad2(d.getMinutes())+'00'}
+  function setupCalendar(){
+    var url=location.href.split('#')[0].split('?')[0];
+    var title='🎁 ¡Ya se abrió tu regalo de '+REGALO.de+'!';
+    var desc='Feliz Navidad, '+REGALO.para+' 💗 Abre tu regalo aquí: '+url;
+    var endD=new Date(target.getTime()+30*60000);
+    var tz='America/Mexico_City';
+    try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz}catch(e){}
+    $('gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+
+      '&details='+encodeURIComponent(desc)+'&dates='+fmtD(target)+'/'+fmtD(endD)+'&ctz='+encodeURIComponent(tz);
+    $('gcal').addEventListener('click',function(){
+      var b=$('gcal');sparkle(4);squish(b);flyAt(innerWidth/2,b.getBoundingClientRect().top,10,['📅','💗','✨','🎄'],60,140);
+      var old=b.textContent;b.textContent='✅ ¡Anotado! Nos vemos en Navidad';
+      setTimeout(function(){b.textContent=old},4500);
+    });
+    function esc(s){return s.replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n')}
+    $('gics').addEventListener('click',function(){
+      var stamp=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+      var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Nuestro Rinconcito//ES','CALSCALE:GREGORIAN','METHOD:PUBLISH',
+        'BEGIN:VEVENT','UID:regalo-'+Date.now()+'@nuestro-rinconcito','DTSTAMP:'+stamp,
+        'DTSTART:'+fmtD(target),'DTEND:'+fmtD(endD),'SUMMARY:'+esc(title),'DESCRIPTION:'+esc(desc),
+        'BEGIN:VALARM','TRIGGER:PT0S','ACTION:DISPLAY','DESCRIPTION:'+esc(title),'END:VALARM',
+        'BEGIN:VALARM','TRIGGER:-PT10M','ACTION:DISPLAY','DESCRIPTION:'+esc('En 10 minutos se abre tu regalo 🎁'),'END:VALARM',
+        'END:VEVENT','END:VCALENDAR'];
+      var blob=new Blob([L.join('\r\n')],{type:'text/calendar;charset=utf-8'});
+      var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Regalo-de-Navidad.ics';
+      document.body.appendChild(a);a.click();
+      setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);
+      sparkle(4);
+    });
+  }
+
+  function startGate(){
+    gateOn=true;
+    $('gate').hidden=false;$('wrap').hidden=true;
+    document.body.classList.add('gate-on');
+    $('snd').classList.add('show');
+    $('gnote').textContent=nota();
+    mkStars();mkTrees();startSnow();setupCalendar();
+    var W=window.innerWidth;
+    walker(rnd(0,W));walker(rnd(0,W));walker(rnd(0,W));
+    setTimeout(dropGift,600);setTimeout(dropGift,1800);
+    gateTimers.push(setInterval(function(){if(!document.hidden&&walkers<4)walker()},2500));
+    gateTimers.push(setInterval(function(){if(!document.hidden&&gifts<6)dropGift()},1900));
+    gateTimers.push(setInterval(function(){if(!document.hidden)dropSnowman()},19000));
+    gateTimers.push(setTimeout(dropSnowman,7000));
+    gateTimers.push(setTimeout(sleigh,5500));
+    gateTimers.push(setInterval(function(){if(!document.hidden)sleigh()},28000));
+    // un toquecito en la pantalla = copos y destellos
+    $('gate').addEventListener('pointerdown',function(e){
+      if(e.target.closest('.gbtn,.glink,#snd'))return;
+      flyAt(e.clientX,e.clientY,6,['❄️','✨','❄️','⭐'],30,90);
+      if(window.__gust)window.__gust(rnd(-60,60));
+      pop();
+    });
+    $('gopen').onclick=function(){
+      squish($('gopen'));burst($('gopen'),20,80,200);sparkle(6);
+      setTimeout(openMain,600);
+    };
+    update();cdTimer=setInterval(update,250);
+  }
+  function openMain(){
+    gateOn=false;
+    gateTimers.forEach(function(i){clearInterval(i);clearTimeout(i)});
+    $('wrap').hidden=false;
+    document.body.classList.remove('gate-on');
+    window.scrollTo(0,0);
+    var g=$('gate');g.classList.add('out');
+    setTimeout(function(){g.hidden=true;if(snowRaf)cancelAnimationFrame(snowRaf);actors.innerHTML=''},1400);
+  }
+
+  // ================= 💌 EL SOBRE Y EL REGALO =================
   // el sobre → la carta
   var opened=false;
   $('env').onclick=function(){
     if(opened)return;opened=true;
-    initAudio();
+    initAudio();setMode('love');
     $('snd').classList.add('show');
     try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}
     setTimeout(function(){whoosh();sparkle(5)},120);
@@ -502,39 +973,6 @@ footer{padding:10px 20px 50px;text-align:center;font-size:15px;opacity:.75}
     },{threshold:.15});
     els.forEach(function(e){io.observe(e)});
   }
-  // ✨ explosión de corazoncitos desde un elemento
-  var EM=['💗','💖','💕','✨','🌸','💘','🌷'];
-  function burst(el,n,min,max){
-    var r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
-    for(var i=0;i<n;i++){
-      var f=document.createElement('span');f.className='fly';
-      f.textContent=EM[Math.floor(Math.random()*EM.length)];
-      var a=rnd(-Math.PI*1.05,.05),d=rnd(min,max);
-      f.style.left=cx+'px';f.style.top=cy+'px';
-      f.style.setProperty('--dx',Math.cos(a)*d+'px');
-      f.style.setProperty('--dy',Math.sin(a)*d+'px');
-      f.style.setProperty('--r',rnd(-50,50)+'deg');
-      f.style.animationDelay=rnd(0,.2)+'s';
-      document.body.appendChild(f);
-      (function(x){setTimeout(function(){x.remove()},1700)})(f);
-    }
-  }
-  // 🌸 lluvia de pétalos por toda la pantalla
-  function rain(n){
-    for(var i=0;i<n;i++){
-      (function(i){setTimeout(function(){
-        var p=document.createElement('div');p.className='p top';
-        p.textContent=EM[Math.floor(Math.random()*EM.length)];
-        p.style.left=rnd(0,window.innerWidth)+'px';p.style.fontSize=rnd(20,36)+'px';
-        p.style.animationDuration=rnd(2.6,4.6)+'s';
-        document.body.appendChild(p);setTimeout(function(){p.remove()},5000);
-      },i*70)})(i);
-    }
-  }
-  function squish(el){
-    try{el.animate([{transform:'scale(1)'},{transform:'scale(.84)',offset:.3},{transform:'scale(1.14)',offset:.65},{transform:'scale(1)'}],{duration:420,easing:'ease-out'})}catch(e){}
-  }
-
   $('more').onclick=function(){
     var b=$('more');
     if(b.dataset.go)return;b.dataset.go=1;
@@ -565,42 +1003,20 @@ footer{padding:10px 20px 50px;text-align:center;font-size:15px;opacity:.75}
 
   // demo del beeper
   var bpTimer=null;
-  function restart(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
   $('bpbtn').onclick=function(){
     initAudio();
     beep();
     setTimeout(function(){sparkle(4)},380);
     try{navigator.vibrate&&navigator.vibrate([200,100,200,100,300])}catch(e){}
     var btn=$('bpbtn'),box=$('bpm'),ic=box.querySelector('.ic'),txt=$('bptxt');
-
-    // la tarjeta se sacude, el botón se aprieta y el bíper vibra
     restart(box,'shake');restart(btn,'press');restart(ic,'buzz');
-
-    // ondas de señal 📡
     [0,160,320].forEach(function(dl){
       setTimeout(function(){
         var r=document.createElement('span');r.className='ring';btn.appendChild(r);
         setTimeout(function(){r.remove()},1050);
       },dl);
     });
-
-    // lluvia de corazoncitos desde el botón
-    var rc=btn.getBoundingClientRect(),cx=rc.left+rc.width/2,cy=rc.top+rc.height/2;
-    var em=['💗','💖','💕','✨','🌸','💘'];
-    for(var i=0;i<14;i++){
-      var f=document.createElement('span');f.className='fly';
-      f.textContent=em[Math.floor(Math.random()*em.length)];
-      var a=rnd(-Math.PI,0)+rnd(-.3,.3),d=rnd(70,170);
-      f.style.left=cx+'px';f.style.top=cy+'px';
-      f.style.setProperty('--dx',Math.cos(a)*d+'px');
-      f.style.setProperty('--dy',Math.sin(a)*d+'px');
-      f.style.setProperty('--r',rnd(-40,40)+'deg');
-      f.style.animationDelay=rnd(0,.15)+'s';
-      document.body.appendChild(f);
-      (function(n){setTimeout(function(){n.remove()},1600)})(f);
-    }
-
-    // mensajito de enviado
+    burst(btn,14,70,170);
     btn.classList.add('sent');btn.textContent='¡Enviado! 💗';
     txt.textContent='¡Le vibró el tel a '+REGALO.de+'! 📳';
     clearTimeout(bpTimer);
@@ -609,6 +1025,10 @@ footer{padding:10px 20px 50px;text-align:center;font-size:15px;opacity:.75}
       txt.textContent='Haz vibrar su tel ✨';
     },2400);
   };
+
+  // ================= 🚀 ARRANQUE =================
+  if(showGate)startGate();
+  else $('wrap').hidden=false;
 })();
 </script>
 </body>
